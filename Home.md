@@ -20,8 +20,13 @@ The system combines:
 | Document | Description |
 |----------|-------------|
 | [[Getting Started]] | Installation and first steps |
+| [[Skill Architecture]] | **How to build skills** - the three-component pattern |
 | [[Design Concepts]] | Architecture and design principles |
 | [[History]] | The story of Ibn al-Haytham and project origins |
+
+### Building Skills
+
+Skills are vertical slices combining **schema**, **SKILL.md + script**, and optionally a **dashboard**. See [[Skill Architecture]] for the complete guide, or start with the template at `.claude/skills/_template/`.
 
 ## Available Skills
 
