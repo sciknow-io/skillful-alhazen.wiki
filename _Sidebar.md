@@ -12,6 +12,7 @@
 **Skills**
 * [[Skills: Jobhunt]]
 * [[Skills: EPMC Search]]
+* [[Skills: APM]]
 * [[Skills: TypeDB Notebook]]
 * [[Skills: Domain Modeling]]
 

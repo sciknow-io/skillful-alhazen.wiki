@@ -123,6 +123,18 @@ Claude creates different types of notes:
 | `interview` | Interview prep or feedback |
 | `interaction` | Contact logs and meetings |
 
+## Learning Resources
+
+Link learning resources to skill gaps:
+
+```
+You: I found a good Kubernetes course: https://example.com/k8s-course
+
+Claude: [Adds resource, links to K8s requirement]
+
+Added. This is now linked to your Kubernetes gap across 2 positions.
+```
+
 ## Dashboard
 
 The Next.js dashboard provides visual views:
@@ -143,3 +155,19 @@ The Next.js dashboard provides visual views:
 | `jobhunt-position` | Specific job postings |
 | `jobhunt-learning-resource` | Courses, books, tutorials |
 | `jobhunt-contact` | People at companies |
+
+### Artifacts
+
+| Type | Description |
+|------|-------------|
+| `jobhunt-job-description` | Full JD text (raw) |
+| `jobhunt-resume` | Your resume versions |
+| `jobhunt-cover-letter` | Tailored cover letters |
+
+### Fragments
+
+| Type | Description |
+|------|-------------|
+| `jobhunt-requirement` | Single skill requirement |
+| `jobhunt-responsibility` | Job responsibility |
+| `jobhunt-qualification` | Qualification |

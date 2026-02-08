@@ -144,6 +144,32 @@ Claude: [Updates status, creates preparation timeline]
 - presented - Completed
 ```
 
+### Schema Extension
+
+Add to `local_resources/typedb/namespaces/`:
+
+```typeql
+# conference-talks.tql
+
+conference-talk sub thing,
+    owns title,
+    owns abstract,
+    owns status,
+    owns format;
+
+conference sub thing,
+    owns name,
+    owns location,
+    owns conference-date,
+    owns url;
+
+at-conference sub relation,
+    relates talk,
+    relates conference;
+
+# ... etc
+```
+
 ## Best Practices
 
 ### Separation of Concerns

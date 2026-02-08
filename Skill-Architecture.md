@@ -375,6 +375,17 @@ The epmc-search skill shows a simpler pattern:
 | Script | `.claude/skills/epmc-search/epmc_search.py` | API search, paper storage |
 | Dashboard | - | None (CLI-only) |
 
+### Domain Skill Without Dashboard: APM
+
+The APM skill demonstrates a complex domain model with no dashboard (CLI-only):
+
+| Component | File | Description |
+|-----------|------|-------------|
+| Schema | `local_resources/typedb/namespaces/apm.tql` | Cases, Genes, Variants, Diseases, Phenotypes, Drugs, Pathways |
+| SKILL.md | `.claude/skills/apm/SKILL.md` | Two-phase investigation workflow (diagnostic + therapeutic) |
+| Script | `.claude/skills/apm/apm.py` | 35+ commands for rare disease investigation |
+| Dashboard | - | None (CLI-only) |
+
 ### Documentation-Only Skill: Domain Modeling
 
 The domain-modeling skill is a **meta-skill** with no script:

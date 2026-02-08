@@ -36,6 +36,7 @@ Skills are vertical slices combining **schema**, **SKILL.md + script**, and opti
 | [[Skills: EPMC Search]] | Search Europe PMC for scientific papers |
 | [[Skills: TypeDB Notebook]] | Core knowledge operations (remember, recall, organize) |
 | [[Skills: Domain Modeling]] | Meta-skill for designing new domain skills |
+| [[Skills: APM]] | Investigate rare diseases using the Algorithm for Precision Medicine |
 
 ## Quick Example
 
