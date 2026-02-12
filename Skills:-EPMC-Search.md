@@ -156,6 +156,19 @@ Claude: [Searches AUTH:"Jane Smith" with affiliation filter]
 Found 23 papers by Jane Smith with MIT affiliation...
 ```
 
+### Finding Key Papers
+
+```
+You: What are the foundational papers on AlphaFold?
+
+Claude: [Searches "AlphaFold" sorted by citation count]
+
+The most cited AlphaFold papers are:
+1. "Highly accurate protein structure prediction..." (Nature, 2021) - 12,847 citations
+2. "AlphaFold Protein Structure Database..." (NAR, 2022) - 4,231 citations
+...
+```
+
 ## Data Model
 
 Papers are stored as `scilit-paper` entities with:

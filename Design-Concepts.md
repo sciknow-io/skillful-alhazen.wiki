@@ -89,6 +89,23 @@ You interact through natural conversation. You never:
 
 Claude translates your intent into actions, choosing the right skill and executing the appropriate operations.
 
+```
+You: "What are my skill gaps across high-priority positions?"
+
+Claude: [Internally]
+  1. Query positions with priority:high tag
+  2. For each, fetch requirements
+  3. Compare against your skill profile
+  4. Aggregate gaps by frequency
+  5. Link to relevant learning resources
+
+Claude: [Response]
+  "Across 3 high-priority positions, the most common gaps are:
+   1. Distributed Systems (required in 3/3)
+   2. Kubernetes (required in 2/3)
+   ..."
+```
+
 ## TypeDB as Ontological Memory
 
 TypeDB provides a logic-driven knowledge graph. Key properties:
@@ -124,6 +141,23 @@ Note (your fit analysis)
 
 You can always ask: "Where did this come from?"
 
+### Logical Queries
+
+TypeDB uses pattern matching:
+
+```typeql
+match
+  $p isa jobhunt-position, has priority "high";
+  $r isa jobhunt-requirement;
+  (position: $p, requirement: $r) isa requires;
+  $r has your-level "none";
+fetch
+  $p: title;
+  $r: skill-name;
+```
+
+This finds all skill gaps in high-priority positions.
+
 ## Embrace the Bitter Lesson
 
 Following [Richard Sutton's insight](http://www.incompleteideas.net/IncIdeas/BitterLesson.html): general methods that leverage computation win in the long run.
@@ -151,6 +185,30 @@ Skills are modular domain capabilities. Each skill has:
 └── *.py         # TypeDB transaction scripts
 ```
 
+### SKILL.md
+
+Tells Claude:
+- When to use this skill
+- What commands are available
+- How to interpret results
+- Domain-specific concepts
+
+### Python Scripts
+
+Handle the mechanics:
+- API calls
+- TypeDB transactions
+- Data transformations
+- Bulk operations
+
+### Creating New Skills
+
+Use the `/domain-modeling` meta-skill to design new domains following the curation pattern. It will help you:
+1. Define the entity types
+2. Design the schema
+3. Write the SKILL.md
+4. Create the transaction scripts
+
 ## Data Model
 
 The core schema defines five entity types:
@@ -163,6 +221,7 @@ The core schema defines five entity types:
 | **Fragment** | Extracted portion | Requirement, finding, quote |
 | **Note** | Claude's annotation | Fit analysis, research note, strategy |
 
-Domain-specific extensions add specialized types:
+Domain-specific extensions (in `namespaces/`) add specialized types:
 - `scilit.tql` - Papers, authors, citations
 - `jobhunt.tql` - Positions, companies, skills, requirements
+- `apm.tql` - Genes, variants, diseases, phenotypes (Algorithm for Precision Medicine)
