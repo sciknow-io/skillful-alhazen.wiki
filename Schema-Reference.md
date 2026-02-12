@@ -7,7 +7,7 @@
 The Alhazen Notebook Model is a TypeDB knowledge graph schema for agent memory systems.
 It follows a five-level hierarchy: **Collection → Thing → Artifact → Fragment → Note**.
 
-**Total types:** 90 entities, 41 relations, 136 attributes
+**Total types:** 96 entities, 41 relations, 136 attributes
 
 ## Core Model
 
@@ -56,10 +56,10 @@ classDiagram
 
 | Namespace | Description | Entities | Relations | Attributes |
 |-----------|-------------|----------|-----------|------------|
-| [[Schema: Core]] | The foundational Alhazen Notebook Model — five ICE subtypes, agents, c... | 15 | 20 | 36 |
-| [[Schema: Scientific Literature]] | Domain-specific subtypes for scientific literature analysis: papers, d... | 24 | 4 | 25 |
-| [[Schema: Job Hunting]] | Job hunting and career management: positions, companies, skill gaps, l... | 19 | 4 | 28 |
-| [[Schema: Precision Medicine]] | Rare disease investigation following Matt Might's APM: diagnostic phas... | 32 | 13 | 47 |
+| [[Schema: Core]] | The foundational Alhazen Notebook Model — five ICE subtypes, agents, c... | 16 | 20 | 36 |
+| [[Schema: Scientific Literature]] | Domain-specific subtypes for scientific literature analysis: papers, d... | 25 | 4 | 25 |
+| [[Schema: Job Hunting]] | Job hunting and career management: positions, companies, skill gaps, l... | 20 | 4 | 28 |
+| [[Schema: Precision Medicine]] | Rare disease investigation following Matt Might's APM: diagnostic phas... | 35 | 13 | 47 |
 
 ## Agent & Classification Subsystem
 

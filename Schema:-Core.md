@@ -4,7 +4,7 @@
 
 The foundational Alhazen Notebook Model — five ICE subtypes, agents, classification, and provenance.
 
-**Summary:** 15 entities, 20 relations, 36 attributes
+**Summary:** 16 entities, 20 relations, 36 attributes
 
 ## Contents
 
@@ -35,22 +35,33 @@ classDiagram
         +logical-query
         +is-extensional
     }
-    information_content_entity <|-- collection
+    identifiable_entity <|-- collection
+    class domain_thing
+    identifiable_entity <|-- domain_thing
     class fragment {
         +offset
         +length
     }
     information_content_entity <|-- fragment
-    class information_content_entity {
+    class identifiable_entity {
         +id
         +name
         +description
         +iri
+        +created-at
+    }
+    <<abstract>> identifiable_entity
+    class information_content_entity {
         +content
+        +content-hash
+        +format
+        +token-count
+        +cache-path
     }
     <<abstract>> information_content_entity
+    identifiable_entity <|-- information_content_entity
     class information_resource
-    information_content_entity <|-- information_resource
+    identifiable_entity <|-- information_resource
     class note_t {
         +confidence
     }
@@ -60,18 +71,13 @@ classDiagram
         +name
         +iri
     }
-    class research_item {
-        +abstract-text
-        +publication-date
-    }
-    information_content_entity <|-- research_item
     class tag {
         +id
         +name
         +description
     }
     class user_question
-    information_content_entity <|-- user_question
+    identifiable_entity <|-- user_question
     class vocabulary {
         +id
         +name
@@ -156,33 +162,33 @@ classDiagram
 
 ```mermaid
 erDiagram
-    note_t }|--o{ information_content_entity : aboutness
+    note_t }|--o{ identifiable_entity : aboutness
     author }|--o{ organization : affiliation
     agent }|--o{ information_content_entity : authorship
     agent }|--o{ author : authorship
-    agent }|--o{ research_item : authorship
+    agent }|--o{ domain_thing : authorship
     information_content_entity }|--o{ author : authorship
-    information_content_entity }|--o{ research_item : authorship
-    author }|--o{ research_item : authorship
-    research_item }|--o{ research_item : citation_reference
-    information_content_entity }|--o{ vocabulary_type : classification
+    information_content_entity }|--o{ domain_thing : authorship
+    author }|--o{ domain_thing : authorship
+    domain_thing }|--o{ domain_thing : citation_reference
+    identifiable_entity }|--o{ vocabulary_type : classification
     agent }|--o{ vocabulary_type : classification
     organization }|--o{ vocabulary_type : classification
-    collection }|--o{ information_content_entity : collection_membership
+    collection }|--o{ identifiable_entity : collection_membership
     collection }|--o{ collection : collection_nesting
     information_content_entity }|--o{ information_content_entity : derivation
     vocabulary_property }|--o{ vocabulary_property : domain_range
     note_t }|--o{ note_t : evidence_chain
     artifact }|--o{ fragment : fragmentation
     note_t }|--o{ note_t : note_threading
-    information_content_entity }|--o{ vocabulary_property : property_assertion
-    information_content_entity }|--o{ information_content_entity : provenance_record
-    information_content_entity }|--o{ agent : provenance_record
+    identifiable_entity }|--o{ vocabulary_property : property_assertion
+    identifiable_entity }|--o{ identifiable_entity : provenance_record
+    identifiable_entity }|--o{ agent : provenance_record
     fragment }|--o{ fragment : quotation
-    artifact }|--o{ research_item : representation
-    information_content_entity }|--o{ vocabulary_property : semantic_triple
-    information_content_entity }|--o{ information_content_entity : semantic_triple
-    information_content_entity }|--o{ tag : tagging
+    artifact }|--o{ domain_thing : representation
+    identifiable_entity }|--o{ vocabulary_property : semantic_triple
+    identifiable_entity }|--o{ identifiable_entity : semantic_triple
+    identifiable_entity }|--o{ tag : tagging
     vocabulary_type }|--o{ vocabulary_type : type_hierarchy
     vocabulary }|--o{ vocabulary_type : vocabulary_membership
     vocabulary }|--o{ vocabulary_property : vocabulary_membership
@@ -269,10 +275,6 @@ erDiagram
 
 | Attribute | Key? | Defined In |
 |-----------|------|------------|
-| `id` | @key | *information-content-entity* (inherited) |
-| `name` |  | *information-content-entity* (inherited) |
-| `description` |  | *information-content-entity* (inherited) |
-| `iri` |  | *information-content-entity* (inherited) |
 | `content` |  | *information-content-entity* (inherited) |
 | `content-hash` |  | *information-content-entity* (inherited) |
 | `format` |  | *information-content-entity* (inherited) |
@@ -280,11 +282,15 @@ erDiagram
 | `cache-path` |  | *information-content-entity* (inherited) |
 | `mime-type` |  | *information-content-entity* (inherited) |
 | `file-size` |  | *information-content-entity* (inherited) |
-| `created-at` |  | *information-content-entity* (inherited) |
-| `updated-at` |  | *information-content-entity* (inherited) |
-| `provenance` |  | *information-content-entity* (inherited) |
-| `source-uri` |  | *information-content-entity* (inherited) |
-| `license` |  | *information-content-entity* (inherited) |
+| `id` | @key | *identifiable-entity* (inherited) |
+| `name` |  | *identifiable-entity* (inherited) |
+| `description` |  | *identifiable-entity* (inherited) |
+| `iri` |  | *identifiable-entity* (inherited) |
+| `created-at` |  | *identifiable-entity* (inherited) |
+| `updated-at` |  | *identifiable-entity* (inherited) |
+| `provenance` |  | *identifiable-entity* (inherited) |
+| `source-uri` |  | *identifiable-entity* (inherited) |
+| `license` |  | *identifiable-entity* (inherited) |
 
 **Roles (plays):**
 
@@ -293,17 +299,17 @@ erDiagram
 | `representation` | `artifact` | core |
 | `fragmentation` | `whole` | core |
 | `authorship` | `work` | *information-content-entity* (inherited) |
-| `classification` | `classified-entity` | *information-content-entity* (inherited) |
-| `tagging` | `tagged-entity` | *information-content-entity* (inherited) |
-| `aboutness` | `subject` | *information-content-entity* (inherited) |
-| `collection-membership` | `member` | *information-content-entity* (inherited) |
 | `derivation` | `derived-from-source` | *information-content-entity* (inherited) |
 | `derivation` | `derivative` | *information-content-entity* (inherited) |
-| `provenance-record` | `produced-entity` | *information-content-entity* (inherited) |
-| `provenance-record` | `source-entity` | *information-content-entity* (inherited) |
-| `property-assertion` | `subject-entity` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-subject` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-object` | *information-content-entity* (inherited) |
+| `classification` | `classified-entity` | *identifiable-entity* (inherited) |
+| `tagging` | `tagged-entity` | *identifiable-entity* (inherited) |
+| `aboutness` | `subject` | *identifiable-entity* (inherited) |
+| `collection-membership` | `member` | *identifiable-entity* (inherited) |
+| `provenance-record` | `produced-entity` | *identifiable-entity* (inherited) |
+| `provenance-record` | `source-entity` | *identifiable-entity* (inherited) |
+| `property-assertion` | `subject-entity` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-subject` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-object` | *identifiable-entity* (inherited) |
 
 ### `author`
 
@@ -335,10 +341,10 @@ erDiagram
 
 ### `collection`
 
-> COLLECTION - Organized groupings of Things
+> COLLECTION - Organized groupings of Things Typed per domain namespace (scilit-corpus, jobhunt-search, apm-case-file, etc.)
 
 - **Kind:** Entity
-- **Parent:** `information-content-entity`
+- **Parent:** `identifiable-entity`
 - **Defined in:** `core`
 
 **Attributes (owns):**
@@ -347,22 +353,15 @@ erDiagram
 |-----------|------|------------|
 | `logical-query` |  | core |
 | `is-extensional` |  | core |
-| `id` | @key | *information-content-entity* (inherited) |
-| `name` |  | *information-content-entity* (inherited) |
-| `description` |  | *information-content-entity* (inherited) |
-| `iri` |  | *information-content-entity* (inherited) |
-| `content` |  | *information-content-entity* (inherited) |
-| `content-hash` |  | *information-content-entity* (inherited) |
-| `format` |  | *information-content-entity* (inherited) |
-| `token-count` |  | *information-content-entity* (inherited) |
-| `cache-path` |  | *information-content-entity* (inherited) |
-| `mime-type` |  | *information-content-entity* (inherited) |
-| `file-size` |  | *information-content-entity* (inherited) |
-| `created-at` |  | *information-content-entity* (inherited) |
-| `updated-at` |  | *information-content-entity* (inherited) |
-| `provenance` |  | *information-content-entity* (inherited) |
-| `source-uri` |  | *information-content-entity* (inherited) |
-| `license` |  | *information-content-entity* (inherited) |
+| `id` | @key | *identifiable-entity* (inherited) |
+| `name` |  | *identifiable-entity* (inherited) |
+| `description` |  | *identifiable-entity* (inherited) |
+| `iri` |  | *identifiable-entity* (inherited) |
+| `created-at` |  | *identifiable-entity* (inherited) |
+| `updated-at` |  | *identifiable-entity* (inherited) |
+| `provenance` |  | *identifiable-entity* (inherited) |
+| `source-uri` |  | *identifiable-entity* (inherited) |
+| `license` |  | *identifiable-entity* (inherited) |
 
 **Roles (plays):**
 
@@ -372,18 +371,55 @@ erDiagram
 | `collection-nesting` | `parent-collection` | core |
 | `collection-nesting` | `child-collection` | core |
 | `addresses-requirement` | `resource` | core |
-| `authorship` | `work` | *information-content-entity* (inherited) |
-| `classification` | `classified-entity` | *information-content-entity* (inherited) |
-| `tagging` | `tagged-entity` | *information-content-entity* (inherited) |
-| `aboutness` | `subject` | *information-content-entity* (inherited) |
-| `collection-membership` | `member` | *information-content-entity* (inherited) |
-| `derivation` | `derived-from-source` | *information-content-entity* (inherited) |
-| `derivation` | `derivative` | *information-content-entity* (inherited) |
-| `provenance-record` | `produced-entity` | *information-content-entity* (inherited) |
-| `provenance-record` | `source-entity` | *information-content-entity* (inherited) |
-| `property-assertion` | `subject-entity` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-subject` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-object` | *information-content-entity* (inherited) |
+| `classification` | `classified-entity` | *identifiable-entity* (inherited) |
+| `tagging` | `tagged-entity` | *identifiable-entity* (inherited) |
+| `aboutness` | `subject` | *identifiable-entity* (inherited) |
+| `collection-membership` | `member` | *identifiable-entity* (inherited) |
+| `provenance-record` | `produced-entity` | *identifiable-entity* (inherited) |
+| `provenance-record` | `source-entity` | *identifiable-entity* (inherited) |
+| `property-assertion` | `subject-entity` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-subject` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-object` | *identifiable-entity* (inherited) |
+
+### `domain-thing`
+
+> THING - Domain objects (papers, genes, diseases, jobs, etc.) Concrete base type for real-world entities that are NOT information content
+
+- **Kind:** Entity
+- **Parent:** `identifiable-entity`
+- **Defined in:** `core`
+
+**Attributes (owns):**
+
+| Attribute | Key? | Defined In |
+|-----------|------|------------|
+| `id` | @key | *identifiable-entity* (inherited) |
+| `name` |  | *identifiable-entity* (inherited) |
+| `description` |  | *identifiable-entity* (inherited) |
+| `iri` |  | *identifiable-entity* (inherited) |
+| `created-at` |  | *identifiable-entity* (inherited) |
+| `updated-at` |  | *identifiable-entity* (inherited) |
+| `provenance` |  | *identifiable-entity* (inherited) |
+| `source-uri` |  | *identifiable-entity* (inherited) |
+| `license` |  | *identifiable-entity* (inherited) |
+
+**Roles (plays):**
+
+| Relation | Role | Defined In |
+|----------|------|------------|
+| `representation` | `referent` | core |
+| `authorship` | `authored-work` | core |
+| `citation-reference` | `citing-item` | core |
+| `citation-reference` | `cited-item` | core |
+| `classification` | `classified-entity` | *identifiable-entity* (inherited) |
+| `tagging` | `tagged-entity` | *identifiable-entity* (inherited) |
+| `aboutness` | `subject` | *identifiable-entity* (inherited) |
+| `collection-membership` | `member` | *identifiable-entity* (inherited) |
+| `provenance-record` | `produced-entity` | *identifiable-entity* (inherited) |
+| `provenance-record` | `source-entity` | *identifiable-entity* (inherited) |
+| `property-assertion` | `subject-entity` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-subject` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-object` | *identifiable-entity* (inherited) |
 
 ### `fragment`
 
@@ -399,10 +435,6 @@ erDiagram
 |-----------|------|------------|
 | `offset` |  | core |
 | `length` |  | core |
-| `id` | @key | *information-content-entity* (inherited) |
-| `name` |  | *information-content-entity* (inherited) |
-| `description` |  | *information-content-entity* (inherited) |
-| `iri` |  | *information-content-entity* (inherited) |
 | `content` |  | *information-content-entity* (inherited) |
 | `content-hash` |  | *information-content-entity* (inherited) |
 | `format` |  | *information-content-entity* (inherited) |
@@ -410,11 +442,15 @@ erDiagram
 | `cache-path` |  | *information-content-entity* (inherited) |
 | `mime-type` |  | *information-content-entity* (inherited) |
 | `file-size` |  | *information-content-entity* (inherited) |
-| `created-at` |  | *information-content-entity* (inherited) |
-| `updated-at` |  | *information-content-entity* (inherited) |
-| `provenance` |  | *information-content-entity* (inherited) |
-| `source-uri` |  | *information-content-entity* (inherited) |
-| `license` |  | *information-content-entity* (inherited) |
+| `id` | @key | *identifiable-entity* (inherited) |
+| `name` |  | *identifiable-entity* (inherited) |
+| `description` |  | *identifiable-entity* (inherited) |
+| `iri` |  | *identifiable-entity* (inherited) |
+| `created-at` |  | *identifiable-entity* (inherited) |
+| `updated-at` |  | *identifiable-entity* (inherited) |
+| `provenance` |  | *identifiable-entity* (inherited) |
+| `source-uri` |  | *identifiable-entity* (inherited) |
+| `license` |  | *identifiable-entity* (inherited) |
 
 **Roles (plays):**
 
@@ -424,21 +460,21 @@ erDiagram
 | `quotation` | `quoted-fragment` | core |
 | `quotation` | `quoting-fragment` | core |
 | `authorship` | `work` | *information-content-entity* (inherited) |
-| `classification` | `classified-entity` | *information-content-entity* (inherited) |
-| `tagging` | `tagged-entity` | *information-content-entity* (inherited) |
-| `aboutness` | `subject` | *information-content-entity* (inherited) |
-| `collection-membership` | `member` | *information-content-entity* (inherited) |
 | `derivation` | `derived-from-source` | *information-content-entity* (inherited) |
 | `derivation` | `derivative` | *information-content-entity* (inherited) |
-| `provenance-record` | `produced-entity` | *information-content-entity* (inherited) |
-| `provenance-record` | `source-entity` | *information-content-entity* (inherited) |
-| `property-assertion` | `subject-entity` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-subject` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-object` | *information-content-entity* (inherited) |
+| `classification` | `classified-entity` | *identifiable-entity* (inherited) |
+| `tagging` | `tagged-entity` | *identifiable-entity* (inherited) |
+| `aboutness` | `subject` | *identifiable-entity* (inherited) |
+| `collection-membership` | `member` | *identifiable-entity* (inherited) |
+| `provenance-record` | `produced-entity` | *identifiable-entity* (inherited) |
+| `provenance-record` | `source-entity` | *identifiable-entity* (inherited) |
+| `property-assertion` | `subject-entity` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-subject` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-object` | *identifiable-entity* (inherited) |
 
-### `information-content-entity`
+### `identifiable-entity`
 
-> Root type for all information-bearing entities
+> Shared abstract root for all identifiable entities Provides identity, metadata, and cross-cutting concerns (tagging, classification, provenance)
 
 - **Kind:** Entity
 - **Parent:** entity
@@ -453,13 +489,6 @@ erDiagram
 | `name` |  | core |
 | `description` |  | core |
 | `iri` |  | core |
-| `content` |  | core |
-| `content-hash` |  | core |
-| `format` |  | core |
-| `token-count` |  | core |
-| `cache-path` |  | core |
-| `mime-type` |  | core |
-| `file-size` |  | core |
 | `created-at` |  | core |
 | `updated-at` |  | core |
 | `provenance` |  | core |
@@ -470,64 +499,98 @@ erDiagram
 
 | Relation | Role | Defined In |
 |----------|------|------------|
-| `authorship` | `work` | core |
 | `classification` | `classified-entity` | core |
 | `tagging` | `tagged-entity` | core |
 | `aboutness` | `subject` | core |
 | `collection-membership` | `member` | core |
-| `derivation` | `derived-from-source` | core |
-| `derivation` | `derivative` | core |
 | `provenance-record` | `produced-entity` | core |
 | `provenance-record` | `source-entity` | core |
 | `property-assertion` | `subject-entity` | core |
 | `semantic-triple` | `triple-subject` | core |
 | `semantic-triple` | `triple-object` | core |
 
-### `information-resource`
+### `information-content-entity`
 
-> INFORMATION-RESOURCE - Databases, knowledgebases, APIs
+> INFORMATION-CONTENT-ENTITY - Content-bearing entities (artifacts, fragments, notes) Only ICEs carry actual content, cache paths, formats, etc.
 
 - **Kind:** Entity
-- **Parent:** `information-content-entity`
+- **Parent:** `identifiable-entity`
+- **Abstract:** Yes
 - **Defined in:** `core`
 
 **Attributes (owns):**
 
 | Attribute | Key? | Defined In |
 |-----------|------|------------|
-| `id` | @key | *information-content-entity* (inherited) |
-| `name` |  | *information-content-entity* (inherited) |
-| `description` |  | *information-content-entity* (inherited) |
-| `iri` |  | *information-content-entity* (inherited) |
-| `content` |  | *information-content-entity* (inherited) |
-| `content-hash` |  | *information-content-entity* (inherited) |
-| `format` |  | *information-content-entity* (inherited) |
-| `token-count` |  | *information-content-entity* (inherited) |
-| `cache-path` |  | *information-content-entity* (inherited) |
-| `mime-type` |  | *information-content-entity* (inherited) |
-| `file-size` |  | *information-content-entity* (inherited) |
-| `created-at` |  | *information-content-entity* (inherited) |
-| `updated-at` |  | *information-content-entity* (inherited) |
-| `provenance` |  | *information-content-entity* (inherited) |
-| `source-uri` |  | *information-content-entity* (inherited) |
-| `license` |  | *information-content-entity* (inherited) |
+| `content` |  | core |
+| `content-hash` |  | core |
+| `format` |  | core |
+| `token-count` |  | core |
+| `cache-path` |  | core |
+| `mime-type` |  | core |
+| `file-size` |  | core |
+| `id` | @key | *identifiable-entity* (inherited) |
+| `name` |  | *identifiable-entity* (inherited) |
+| `description` |  | *identifiable-entity* (inherited) |
+| `iri` |  | *identifiable-entity* (inherited) |
+| `created-at` |  | *identifiable-entity* (inherited) |
+| `updated-at` |  | *identifiable-entity* (inherited) |
+| `provenance` |  | *identifiable-entity* (inherited) |
+| `source-uri` |  | *identifiable-entity* (inherited) |
+| `license` |  | *identifiable-entity* (inherited) |
 
 **Roles (plays):**
 
 | Relation | Role | Defined In |
 |----------|------|------------|
-| `authorship` | `work` | *information-content-entity* (inherited) |
-| `classification` | `classified-entity` | *information-content-entity* (inherited) |
-| `tagging` | `tagged-entity` | *information-content-entity* (inherited) |
-| `aboutness` | `subject` | *information-content-entity* (inherited) |
-| `collection-membership` | `member` | *information-content-entity* (inherited) |
-| `derivation` | `derived-from-source` | *information-content-entity* (inherited) |
-| `derivation` | `derivative` | *information-content-entity* (inherited) |
-| `provenance-record` | `produced-entity` | *information-content-entity* (inherited) |
-| `provenance-record` | `source-entity` | *information-content-entity* (inherited) |
-| `property-assertion` | `subject-entity` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-subject` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-object` | *information-content-entity* (inherited) |
+| `authorship` | `work` | core |
+| `derivation` | `derived-from-source` | core |
+| `derivation` | `derivative` | core |
+| `classification` | `classified-entity` | *identifiable-entity* (inherited) |
+| `tagging` | `tagged-entity` | *identifiable-entity* (inherited) |
+| `aboutness` | `subject` | *identifiable-entity* (inherited) |
+| `collection-membership` | `member` | *identifiable-entity* (inherited) |
+| `provenance-record` | `produced-entity` | *identifiable-entity* (inherited) |
+| `provenance-record` | `source-entity` | *identifiable-entity* (inherited) |
+| `property-assertion` | `subject-entity` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-subject` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-object` | *identifiable-entity* (inherited) |
+
+### `information-resource`
+
+> INFORMATION-RESOURCE - Databases, knowledgebases, APIs
+
+- **Kind:** Entity
+- **Parent:** `identifiable-entity`
+- **Defined in:** `core`
+
+**Attributes (owns):**
+
+| Attribute | Key? | Defined In |
+|-----------|------|------------|
+| `id` | @key | *identifiable-entity* (inherited) |
+| `name` |  | *identifiable-entity* (inherited) |
+| `description` |  | *identifiable-entity* (inherited) |
+| `iri` |  | *identifiable-entity* (inherited) |
+| `created-at` |  | *identifiable-entity* (inherited) |
+| `updated-at` |  | *identifiable-entity* (inherited) |
+| `provenance` |  | *identifiable-entity* (inherited) |
+| `source-uri` |  | *identifiable-entity* (inherited) |
+| `license` |  | *identifiable-entity* (inherited) |
+
+**Roles (plays):**
+
+| Relation | Role | Defined In |
+|----------|------|------------|
+| `classification` | `classified-entity` | *identifiable-entity* (inherited) |
+| `tagging` | `tagged-entity` | *identifiable-entity* (inherited) |
+| `aboutness` | `subject` | *identifiable-entity* (inherited) |
+| `collection-membership` | `member` | *identifiable-entity* (inherited) |
+| `provenance-record` | `produced-entity` | *identifiable-entity* (inherited) |
+| `provenance-record` | `source-entity` | *identifiable-entity* (inherited) |
+| `property-assertion` | `subject-entity` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-subject` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-object` | *identifiable-entity* (inherited) |
 
 ### `note`
 
@@ -542,10 +605,6 @@ erDiagram
 | Attribute | Key? | Defined In |
 |-----------|------|------------|
 | `confidence` |  | core |
-| `id` | @key | *information-content-entity* (inherited) |
-| `name` |  | *information-content-entity* (inherited) |
-| `description` |  | *information-content-entity* (inherited) |
-| `iri` |  | *information-content-entity* (inherited) |
 | `content` |  | *information-content-entity* (inherited) |
 | `content-hash` |  | *information-content-entity* (inherited) |
 | `format` |  | *information-content-entity* (inherited) |
@@ -553,11 +612,15 @@ erDiagram
 | `cache-path` |  | *information-content-entity* (inherited) |
 | `mime-type` |  | *information-content-entity* (inherited) |
 | `file-size` |  | *information-content-entity* (inherited) |
-| `created-at` |  | *information-content-entity* (inherited) |
-| `updated-at` |  | *information-content-entity* (inherited) |
-| `provenance` |  | *information-content-entity* (inherited) |
-| `source-uri` |  | *information-content-entity* (inherited) |
-| `license` |  | *information-content-entity* (inherited) |
+| `id` | @key | *identifiable-entity* (inherited) |
+| `name` |  | *identifiable-entity* (inherited) |
+| `description` |  | *identifiable-entity* (inherited) |
+| `iri` |  | *identifiable-entity* (inherited) |
+| `created-at` |  | *identifiable-entity* (inherited) |
+| `updated-at` |  | *identifiable-entity* (inherited) |
+| `provenance` |  | *identifiable-entity* (inherited) |
+| `source-uri` |  | *identifiable-entity* (inherited) |
+| `license` |  | *identifiable-entity* (inherited) |
 
 **Roles (plays):**
 
@@ -569,17 +632,17 @@ erDiagram
 | `evidence-chain` | `claim` | core |
 | `evidence-chain` | `evidence` | core |
 | `authorship` | `work` | *information-content-entity* (inherited) |
-| `classification` | `classified-entity` | *information-content-entity* (inherited) |
-| `tagging` | `tagged-entity` | *information-content-entity* (inherited) |
-| `aboutness` | `subject` | *information-content-entity* (inherited) |
-| `collection-membership` | `member` | *information-content-entity* (inherited) |
 | `derivation` | `derived-from-source` | *information-content-entity* (inherited) |
 | `derivation` | `derivative` | *information-content-entity* (inherited) |
-| `provenance-record` | `produced-entity` | *information-content-entity* (inherited) |
-| `provenance-record` | `source-entity` | *information-content-entity* (inherited) |
-| `property-assertion` | `subject-entity` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-subject` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-object` | *information-content-entity* (inherited) |
+| `classification` | `classified-entity` | *identifiable-entity* (inherited) |
+| `tagging` | `tagged-entity` | *identifiable-entity* (inherited) |
+| `aboutness` | `subject` | *identifiable-entity* (inherited) |
+| `collection-membership` | `member` | *identifiable-entity* (inherited) |
+| `provenance-record` | `produced-entity` | *identifiable-entity* (inherited) |
+| `provenance-record` | `source-entity` | *identifiable-entity* (inherited) |
+| `property-assertion` | `subject-entity` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-subject` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-object` | *identifiable-entity* (inherited) |
 
 ### `organization`
 
@@ -603,58 +666,6 @@ erDiagram
 |----------|------|------------|
 | `affiliation` | `organization` | core |
 | `classification` | `classified-entity` | core |
-
-### `research-item`
-
-> THING - Primary research objects (papers, datasets, etc.)
-
-- **Kind:** Entity
-- **Parent:** `information-content-entity`
-- **Defined in:** `core`
-
-**Attributes (owns):**
-
-| Attribute | Key? | Defined In |
-|-----------|------|------------|
-| `abstract-text` |  | core |
-| `publication-date` |  | core |
-| `id` | @key | *information-content-entity* (inherited) |
-| `name` |  | *information-content-entity* (inherited) |
-| `description` |  | *information-content-entity* (inherited) |
-| `iri` |  | *information-content-entity* (inherited) |
-| `content` |  | *information-content-entity* (inherited) |
-| `content-hash` |  | *information-content-entity* (inherited) |
-| `format` |  | *information-content-entity* (inherited) |
-| `token-count` |  | *information-content-entity* (inherited) |
-| `cache-path` |  | *information-content-entity* (inherited) |
-| `mime-type` |  | *information-content-entity* (inherited) |
-| `file-size` |  | *information-content-entity* (inherited) |
-| `created-at` |  | *information-content-entity* (inherited) |
-| `updated-at` |  | *information-content-entity* (inherited) |
-| `provenance` |  | *information-content-entity* (inherited) |
-| `source-uri` |  | *information-content-entity* (inherited) |
-| `license` |  | *information-content-entity* (inherited) |
-
-**Roles (plays):**
-
-| Relation | Role | Defined In |
-|----------|------|------------|
-| `representation` | `referent` | core |
-| `authorship` | `authored-work` | core |
-| `citation-reference` | `citing-item` | core |
-| `citation-reference` | `cited-item` | core |
-| `authorship` | `work` | *information-content-entity* (inherited) |
-| `classification` | `classified-entity` | *information-content-entity* (inherited) |
-| `tagging` | `tagged-entity` | *information-content-entity* (inherited) |
-| `aboutness` | `subject` | *information-content-entity* (inherited) |
-| `collection-membership` | `member` | *information-content-entity* (inherited) |
-| `derivation` | `derived-from-source` | *information-content-entity* (inherited) |
-| `derivation` | `derivative` | *information-content-entity* (inherited) |
-| `provenance-record` | `produced-entity` | *information-content-entity* (inherited) |
-| `provenance-record` | `source-entity` | *information-content-entity* (inherited) |
-| `property-assertion` | `subject-entity` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-subject` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-object` | *information-content-entity* (inherited) |
 
 ### `tag`
 
@@ -683,46 +694,36 @@ erDiagram
 > USER-QUESTION - Questions/instructions from users
 
 - **Kind:** Entity
-- **Parent:** `information-content-entity`
+- **Parent:** `identifiable-entity`
 - **Defined in:** `core`
 
 **Attributes (owns):**
 
 | Attribute | Key? | Defined In |
 |-----------|------|------------|
-| `id` | @key | *information-content-entity* (inherited) |
-| `name` |  | *information-content-entity* (inherited) |
-| `description` |  | *information-content-entity* (inherited) |
-| `iri` |  | *information-content-entity* (inherited) |
-| `content` |  | *information-content-entity* (inherited) |
-| `content-hash` |  | *information-content-entity* (inherited) |
-| `format` |  | *information-content-entity* (inherited) |
-| `token-count` |  | *information-content-entity* (inherited) |
-| `cache-path` |  | *information-content-entity* (inherited) |
-| `mime-type` |  | *information-content-entity* (inherited) |
-| `file-size` |  | *information-content-entity* (inherited) |
-| `created-at` |  | *information-content-entity* (inherited) |
-| `updated-at` |  | *information-content-entity* (inherited) |
-| `provenance` |  | *information-content-entity* (inherited) |
-| `source-uri` |  | *information-content-entity* (inherited) |
-| `license` |  | *information-content-entity* (inherited) |
+| `id` | @key | *identifiable-entity* (inherited) |
+| `name` |  | *identifiable-entity* (inherited) |
+| `description` |  | *identifiable-entity* (inherited) |
+| `iri` |  | *identifiable-entity* (inherited) |
+| `created-at` |  | *identifiable-entity* (inherited) |
+| `updated-at` |  | *identifiable-entity* (inherited) |
+| `provenance` |  | *identifiable-entity* (inherited) |
+| `source-uri` |  | *identifiable-entity* (inherited) |
+| `license` |  | *identifiable-entity* (inherited) |
 
 **Roles (plays):**
 
 | Relation | Role | Defined In |
 |----------|------|------------|
-| `authorship` | `work` | *information-content-entity* (inherited) |
-| `classification` | `classified-entity` | *information-content-entity* (inherited) |
-| `tagging` | `tagged-entity` | *information-content-entity* (inherited) |
-| `aboutness` | `subject` | *information-content-entity* (inherited) |
-| `collection-membership` | `member` | *information-content-entity* (inherited) |
-| `derivation` | `derived-from-source` | *information-content-entity* (inherited) |
-| `derivation` | `derivative` | *information-content-entity* (inherited) |
-| `provenance-record` | `produced-entity` | *information-content-entity* (inherited) |
-| `provenance-record` | `source-entity` | *information-content-entity* (inherited) |
-| `property-assertion` | `subject-entity` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-subject` | *information-content-entity* (inherited) |
-| `semantic-triple` | `triple-object` | *information-content-entity* (inherited) |
+| `classification` | `classified-entity` | *identifiable-entity* (inherited) |
+| `tagging` | `tagged-entity` | *identifiable-entity* (inherited) |
+| `aboutness` | `subject` | *identifiable-entity* (inherited) |
+| `collection-membership` | `member` | *identifiable-entity* (inherited) |
+| `provenance-record` | `produced-entity` | *identifiable-entity* (inherited) |
+| `provenance-record` | `source-entity` | *identifiable-entity* (inherited) |
+| `property-assertion` | `subject-entity` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-subject` | *identifiable-entity* (inherited) |
+| `semantic-triple` | `triple-object` | *identifiable-entity* (inherited) |
 
 ### `vocabulary`
 
