@@ -112,18 +112,19 @@ TypeDB provides a logic-driven knowledge graph. Key properties:
 
 ### Schema as Conceptual Vocabulary
 
-The schema defines the concepts Claude thinks with:
+The schema defines the concepts Claude thinks with. The type hierarchy separates **domain objects** from **information content**:
 
 ```
-entity collection sub thing;
-entity artifact sub thing;
-entity fragment sub thing;
-entity note sub thing;
-
-relation has-artifact relates owner, relates artifact;
-relation has-fragment relates source, relates fragment;
-relation annotates relates note, relates subject;
+identifiable-entity (abstract root)
+├── domain-thing              # Real-world objects: papers, genes, jobs
+├── collection                # Typed sets: corpora, search campaigns, case files
+└── information-content-entity (abstract)
+    ├── artifact              # Raw captured content (PDFs, HTML, API responses)
+    ├── fragment              # Extracted pieces (sections, requirements, claims)
+    └── note                  # Claude's analysis (fit scores, summaries, syntheses)
 ```
+
+Key design principle: a gene or a job posting is **not** an information content entity. Only artifacts, fragments, and notes carry content. This separation keeps the ontology clean — domain objects are what you reason *about*, ICEs are what you reason *with*.
 
 These aren't just storage tables—they're the vocabulary for reasoning about knowledge.
 
@@ -211,17 +212,27 @@ Use the `/domain-modeling` meta-skill to design new domains following the curati
 
 ## Data Model
 
-The core schema defines five entity types:
+The core schema is built on a three-branch hierarchy rooted at `identifiable-entity`:
 
-| Entity | Description | Examples |
-|--------|-------------|----------|
-| **Collection** | Named group of things | "CRISPR Review", "Q1 Job Hunt" |
-| **Thing** | Any recorded item | Paper, company, position |
-| **Artifact** | Raw captured content | Job description, PDF, API response |
-| **Fragment** | Extracted portion | Requirement, finding, quote |
-| **Note** | Claude's annotation | Fit analysis, research note, strategy |
+| Branch | Base Type | Purpose | Examples |
+|--------|-----------|---------|----------|
+| **Domain Objects** | `domain-thing` | Real-world entities you track | Paper, company, position, gene, disease |
+| **Collections** | `collection` | Typed sets of things | Corpus, job search, case file, disease family |
+| **Content** | `information-content-entity` | Content-bearing entities | Artifacts, fragments, notes |
+
+The content branch has three concrete types:
+
+| ICE Type | Description | Examples |
+|----------|-------------|----------|
+| **Artifact** | Raw captured content with provenance | Job description HTML, paper PDF, API response |
+| **Fragment** | Extracted portion of an artifact | Requirement, section, claim, figure |
+| **Note** | Claude's analysis or annotation | Fit analysis, summary, synthesis, skill-gap note |
+
+Collections are **typed per domain namespace** rather than being generic containers. A disease family (e.g., "lysosomal storage diseases") is a *collection* of diseases, not itself a disease — this keeps `domain-thing` subtypes clean.
 
 Domain-specific extensions (in `namespaces/`) add specialized types:
-- `scilit.tql` - Papers, authors, citations
-- `jobhunt.tql` - Positions, companies, skills, requirements
-- `apm.tql` - Genes, variants, diseases, phenotypes (Algorithm for Precision Medicine)
+- `scilit.tql` - Papers, datasets, preprints; `scilit-corpus` collections
+- `jobhunt.tql` - Positions, companies, skills, learning resources; `jobhunt-search` collections
+- `apm.tql` - Genes, variants, diseases, phenotypes, pathways; `apm-case-file`, `apm-disease-family`, `apm-patient-cohort` collections
+
+See the [Schema Reference](Schema-Reference) for full details.
