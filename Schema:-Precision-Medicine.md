@@ -19,6 +19,7 @@ Rare disease investigation following Matt Might's APM: diagnostic phase (symptom
 
 ```mermaid
 classDiagram
+    direction LR
     class apm_assay
     research_item <|-- apm_assay
     class apm_case {
@@ -222,12 +223,12 @@ classDiagram
     }
     class fragment
     <<core>> fragment
+    class note_t
+    <<core>> note_t
     class artifact
     <<core>> artifact
     class research_item
     <<core>> research_item
-    class note_t
-    <<core>> note_t
 ```
 
 ## Relationships

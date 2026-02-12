@@ -19,6 +19,7 @@ The foundational Alhazen Notebook Model — five ICE subtypes, agents, classific
 
 ```mermaid
 classDiagram
+    direction LR
     class agent {
         +id
         +name

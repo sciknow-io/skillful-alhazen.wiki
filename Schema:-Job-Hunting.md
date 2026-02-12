@@ -19,6 +19,7 @@ Job hunting and career management: positions, companies, skill gaps, learning re
 
 ```mermaid
 classDiagram
+    direction LR
     class jobhunt_application_note {
         +application-status
         +applied-date
@@ -105,14 +106,14 @@ classDiagram
         +valid-from
         +valid-until
     }
+    class fragment
+    <<core>> fragment
+    class note_t
+    <<core>> note_t
     class artifact
     <<core>> artifact
     class research_item
     <<core>> research_item
-    class note_t
-    <<core>> note_t
-    class fragment
-    <<core>> fragment
     class agent
     <<core>> agent
 ```

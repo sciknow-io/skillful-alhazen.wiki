@@ -15,6 +15,7 @@ The five primary ICE (Information Content Entity) subtypes form the backbone:
 
 ```mermaid
 classDiagram
+    direction LR
     class information_content_entity {
         +id @key
         +name
@@ -64,6 +65,7 @@ classDiagram
 
 ```mermaid
 classDiagram
+    direction LR
     class agent {
         +id @key
         +name

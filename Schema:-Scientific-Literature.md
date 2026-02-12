@@ -19,6 +19,7 @@ Domain-specific subtypes for scientific literature analysis: papers, datasets, p
 
 ```mermaid
 classDiagram
+    direction LR
     class scilit_book {
         +isbn
         +doi
@@ -121,12 +122,12 @@ classDiagram
     }
     class fragment
     <<core>> fragment
+    class note_t
+    <<core>> note_t
     class artifact
     <<core>> artifact
     class research_item
     <<core>> research_item
-    class note_t
-    <<core>> note_t
 ```
 
 ## Relationships
