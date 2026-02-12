@@ -24,7 +24,7 @@ classDiagram
         +applied-date
         +response-date
     }
-    note <|-- jobhunt_application_note
+    note_t <|-- jobhunt_application_note
     class jobhunt_company {
         +company-url
         +linkedin-url
@@ -45,16 +45,16 @@ classDiagram
         +fit-score
         +fit-summary
     }
-    note <|-- jobhunt_fit_analysis_note
+    note_t <|-- jobhunt_fit_analysis_note
     class jobhunt_interaction_note {
         +interaction-type
         +interaction-date
     }
-    note <|-- jobhunt_interaction_note
+    note_t <|-- jobhunt_interaction_note
     class jobhunt_interview_note {
         +interview-date
     }
-    note <|-- jobhunt_interview_note
+    note_t <|-- jobhunt_interview_note
     class jobhunt_job_description
     artifact <|-- jobhunt_job_description
     class jobhunt_learning_resource {
@@ -81,15 +81,15 @@ classDiagram
     }
     fragment <|-- jobhunt_requirement
     class jobhunt_research_note
-    note <|-- jobhunt_research_note
+    note_t <|-- jobhunt_research_note
     class jobhunt_responsibility
     fragment <|-- jobhunt_responsibility
     class jobhunt_resume
     artifact <|-- jobhunt_resume
     class jobhunt_skill_gap_note
-    note <|-- jobhunt_skill_gap_note
+    note_t <|-- jobhunt_skill_gap_note
     class jobhunt_strategy_note
-    note <|-- jobhunt_strategy_note
+    note_t <|-- jobhunt_strategy_note
     class your_skill {
         +skill-name
         +skill-level
@@ -105,16 +105,16 @@ classDiagram
         +valid-from
         +valid-until
     }
-    class fragment
-    <<core>> fragment
     class artifact
     <<core>> artifact
-    class agent
-    <<core>> agent
-    class note
-    <<core>> note
     class research_item
     <<core>> research_item
+    class note_t
+    <<core>> note_t
+    class fragment
+    <<core>> fragment
+    class agent
+    <<core>> agent
 ```
 
 ## Relationships

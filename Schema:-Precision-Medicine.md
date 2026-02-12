@@ -38,12 +38,12 @@ classDiagram
     }
     fragment <|-- apm_conservation_data
     class apm_cross_case_synthesis_note
-    note <|-- apm_cross_case_synthesis_note
+    note_t <|-- apm_cross_case_synthesis_note
     class apm_diagnosis_hypothesis_note {
         +apm-diagnostic-status
         +apm-acmg-class
     }
-    note <|-- apm_diagnosis_hypothesis_note
+    note_t <|-- apm_diagnosis_hypothesis_note
     class apm_disease {
         +apm-omim-id
         +apm-orpha-id
@@ -90,7 +90,7 @@ classDiagram
         +apm-mechanism-type
         +apm-functional-impact
     }
-    note <|-- apm_mechanism_analysis_note
+    note_t <|-- apm_mechanism_analysis_note
     class apm_mechanism_claim {
         +apm-mechanism-type
         +apm-functional-impact
@@ -125,7 +125,7 @@ classDiagram
     }
     fragment <|-- apm_phenotype_feature
     class apm_phenotype_genotype_note
-    note <|-- apm_phenotype_genotype_note
+    note_t <|-- apm_phenotype_genotype_note
     class apm_prediction_record {
         +apm-prediction-tool
         +apm-prediction-score
@@ -140,9 +140,9 @@ classDiagram
     class apm_reanalysis_note {
         +apm-diagnostic-status
     }
-    note <|-- apm_reanalysis_note
+    note_t <|-- apm_reanalysis_note
     class apm_screening_analysis_note
-    note <|-- apm_screening_analysis_note
+    note_t <|-- apm_screening_analysis_note
     class apm_screening_result
     artifact <|-- apm_screening_result
     class apm_sequencing_report
@@ -151,7 +151,7 @@ classDiagram
         +apm-therapeutic-approach
         +apm-functional-impact
     }
-    note <|-- apm_therapeutic_strategy_note
+    note_t <|-- apm_therapeutic_strategy_note
     class apm_variant {
         +apm-chromosome
         +apm-position-start
@@ -172,7 +172,7 @@ classDiagram
         +apm-acmg-class
         +apm-acmg-criteria
     }
-    note <|-- apm_variant_interpretation_note
+    note_t <|-- apm_variant_interpretation_note
     class apm_assay_for_model
     class apm_case_has_diagnosis {
         +apm-diagnostic-status
@@ -220,14 +220,14 @@ classDiagram
         +confidence
         +provenance
     }
-    class research_item
-    <<core>> research_item
-    class note
-    <<core>> note
     class fragment
     <<core>> fragment
     class artifact
     <<core>> artifact
+    class research_item
+    <<core>> research_item
+    class note_t
+    <<core>> note_t
 ```
 
 ## Relationships

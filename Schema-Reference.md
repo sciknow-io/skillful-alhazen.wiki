@@ -27,7 +27,7 @@ classDiagram
     information_content_entity <|-- research_item
     information_content_entity <|-- artifact
     information_content_entity <|-- fragment
-    information_content_entity <|-- note
+    information_content_entity <|-- note_t
     information_content_entity <|-- user_question
     information_content_entity <|-- information_resource
 
@@ -44,7 +44,7 @@ classDiagram
         +offset
         +length
     }
-    class note {
+    class note_t {
         +confidence
     }
     class user_question

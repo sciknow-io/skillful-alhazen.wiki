@@ -50,10 +50,10 @@ classDiagram
     <<abstract>> information_content_entity
     class information_resource
     information_content_entity <|-- information_resource
-    class note {
+    class note_t {
         +confidence
     }
-    information_content_entity <|-- note
+    information_content_entity <|-- note_t
     class organization {
         +id
         +name
@@ -155,7 +155,7 @@ classDiagram
 
 ```mermaid
 erDiagram
-    note }|--o{ information_content_entity : aboutness
+    note_t }|--o{ information_content_entity : aboutness
     author }|--o{ organization : affiliation
     agent }|--o{ information_content_entity : authorship
     agent }|--o{ author : authorship
@@ -171,9 +171,9 @@ erDiagram
     collection }|--o{ collection : collection_nesting
     information_content_entity }|--o{ information_content_entity : derivation
     vocabulary_property }|--o{ vocabulary_property : domain_range
-    note }|--o{ note : evidence_chain
+    note_t }|--o{ note_t : evidence_chain
     artifact }|--o{ fragment : fragmentation
-    note }|--o{ note : note_threading
+    note_t }|--o{ note_t : note_threading
     information_content_entity }|--o{ vocabulary_property : property_assertion
     information_content_entity }|--o{ information_content_entity : provenance_record
     information_content_entity }|--o{ agent : provenance_record

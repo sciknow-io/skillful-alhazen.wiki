@@ -29,11 +29,11 @@ classDiagram
     class scilit_classification_note {
         +note-type
     }
-    note <|-- scilit_classification_note
+    note_t <|-- scilit_classification_note
     class scilit_critique_note {
         +note-type
     }
-    note <|-- scilit_critique_note
+    note_t <|-- scilit_critique_note
     class scilit_dataset {
         +doi
         +dataset-url
@@ -48,7 +48,7 @@ classDiagram
         +extraction-method
         +extraction-model
     }
-    note <|-- scilit_extraction_note
+    note_t <|-- scilit_extraction_note
     class scilit_figure {
         +figure-number
         +caption
@@ -59,7 +59,7 @@ classDiagram
     class scilit_methodology_note {
         +note-type
     }
-    note <|-- scilit_methodology_note
+    note_t <|-- scilit_methodology_note
     class scilit_paper {
         +doi
         +pmid
@@ -96,13 +96,13 @@ classDiagram
     class scilit_summary_note {
         +note-type
     }
-    note <|-- scilit_summary_note
+    note_t <|-- scilit_summary_note
     class scilit_supplementary
     artifact <|-- scilit_supplementary
     class scilit_synthesis_note {
         +note-type
     }
-    note <|-- scilit_synthesis_note
+    note_t <|-- scilit_synthesis_note
     class scilit_table {
         +table-number
         +caption
@@ -119,14 +119,14 @@ classDiagram
     class table_reference {
         +provenance
     }
-    class research_item
-    <<core>> research_item
-    class note
-    <<core>> note
     class fragment
     <<core>> fragment
     class artifact
     <<core>> artifact
+    class research_item
+    <<core>> research_item
+    class note_t
+    <<core>> note_t
 ```
 
 ## Relationships
