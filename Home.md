@@ -21,6 +21,7 @@ The system combines:
 |----------|-------------|
 | [[Getting Started]] | Installation and first steps |
 | [[Skill Architecture]] | **How to build skills** - the three-component pattern |
+| [[Schema Reference]] | **TypeDB schema docs** - type hierarchy, ER diagrams, query examples |
 | [[Design Concepts]] | Architecture and design principles |
 | [[History]] | The story of Ibn al-Haytham and project origins |
 
