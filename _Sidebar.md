@@ -4,6 +4,7 @@
 
 **Getting Started**
 * [[Getting Started]]
+* [[OpenClaw Configuration]]
 * [[Design Concepts]]
 * [[History]]
 

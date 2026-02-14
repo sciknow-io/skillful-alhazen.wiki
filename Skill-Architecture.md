@@ -4,7 +4,7 @@ This document describes the three-component architecture used to build domain sk
 
 ## Overview
 
-A **skill** in Skillful-Alhazen is a complete vertical slice that enables Claude to work with a specific knowledge domain (job hunting, literature review, etc.). Each skill consists of three interconnected components:
+A **skill** in Skillful-Alhazen is a complete vertical slice that enables Claude to work with a specific knowledge domain (job hunting, literature review, etc.). Each skill consists of three interconnected components and includes **portability features** to work across multiple AI agent frameworks:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
