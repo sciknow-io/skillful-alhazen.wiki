@@ -180,11 +180,12 @@ if __name__ == "__main__":
 
 ### (C) Dashboard (Optional)
 
-Visual web interface for data exploration. Not all skills need a dashboard.
+Visual web interface for data exploration. Not all skills need a dashboard. See [[Dashboard Organization]] for the full directory layout and conventions.
 
 **Location:**
 - API routes: `dashboard/src/app/api/<domain>/`
-- Pages: `dashboard/src/app/<domain>/` or inline in main pages
+- Pages: `dashboard/src/app/(<domain>)/<domain>/` (using Next.js route groups)
+- Components: `dashboard/src/components/<domain>/`
 - Client library: `dashboard/src/lib/<domain>.ts`
 
 #### Dashboard Architecture

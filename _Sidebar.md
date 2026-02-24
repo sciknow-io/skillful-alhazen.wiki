@@ -6,6 +6,7 @@
 * [[Getting Started]]
 * [[OpenClaw Configuration]]
 * [[Design Concepts]]
+* [[Dashboard Organization]]
 * [[History]]
 
 ---
@@ -14,6 +15,7 @@
 * [[Skills: Jobhunt]]
 * [[Skills: EPMC Search]]
 * [[Skills: APM]]
+* [[Skills: TechRecon]]
 * [[Skills: TypeDB Notebook]]
 * [[Skills: Domain Modeling]]
 
@@ -25,6 +27,7 @@
 * [[Schema: Scientific Literature]]
 * [[Schema: Job Hunting]]
 * [[Schema: Precision Medicine]]
+* [[Schema: Tech Recon]]
 
 ---
 
