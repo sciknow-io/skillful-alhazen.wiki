@@ -210,6 +210,65 @@ Use the `/domain-modeling` meta-skill to design new domains following the curati
 3. Write the SKILL.md
 4. Create the transaction scripts
 
+## TypeDB as Domain Modeling Tool
+
+TypeDB is not a document store or a traditional graph database — it's a **conceptual modeling tool** that enforces ontological rigor. The schema defines what concepts exist and how they relate before any data is stored.
+
+### Schema-First Design
+
+Every skill starts with schema design, not data. Define your concepts in TypeDB's schema language (TypeQL), then write Python scripts that operate on those concepts. This forces clarity about the domain before implementation begins:
+
+```typeql
+# A gene is a domain-thing, not information content
+rd-gene sub domain-thing,
+    owns rd-gene-symbol,
+    owns rd-hgnc-id;
+
+# A causal relationship between a gene and a disease
+rd-gene-causes-disease sub relation,
+    relates gene,
+    relates disease,
+    owns confidence;
+```
+
+This is different from JSON storage or a property graph: the schema is a **logical contract** about what is true in the domain.
+
+### The 3-Branch Hierarchy as a Skill Design Guide
+
+The core hierarchy tells you where to place new concepts:
+
+| Branch | Ask Yourself | Examples |
+|--------|-------------|---------|
+| `domain-thing` | Is this a real-world entity you reason *about*? | disease, gene, company, job posting |
+| `collection` | Is this a typed set of things with shared context? | investigation, search campaign, corpus |
+| `artifact` | Is this raw captured content with a source? | API response, job description HTML, PDF |
+| `fragment` | Is this an extracted piece of an artifact? | phenotype association, requirement, claim |
+| `note` | Is this Claude's interpretation or analysis? | fit score, mechanism note, synthesis |
+
+The key rule: **domain objects are not information content**. A gene, a disease, a job posting — these are domain things. Only artifacts, fragments, and notes carry content. Conflating them creates ontological confusion.
+
+### Cross-Namespace Queries
+
+TypeDB's pattern matching enables reasoning across skill boundaries using shared concepts. One concrete example: the `addresses-requirement` relation bridges the jobhunt and scilit namespaces:
+
+```typeql
+# A scilit paper collection addressing a jobhunt skill gap
+match
+    $c isa collection;           # from scilit namespace
+    $r isa jobhunt-requirement;  # from jobhunt namespace
+    (resource: $c, requirement: $r) isa addresses-requirement;
+fetch { "collection": $c.name, "skill": $r.skill-name };
+```
+
+This query works because the schema explicitly declares:
+```typeql
+collection plays addresses-requirement:resource;
+```
+
+Another example: APM and rare-disease share a mechanism model (total-loss, partial-loss, etc.), so Claude can apply the same reasoning framework when a patient case leads to a known MONDO disease — the schema encodes this shared vocabulary.
+
+---
+
 ## Data Model
 
 The core schema is built on a three-branch hierarchy rooted at `identifiable-entity`:

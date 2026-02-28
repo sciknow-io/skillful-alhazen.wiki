@@ -1,6 +1,13 @@
 # Getting Started
 
-This guide walks you through setting up Skillful-Alhazen and using it for the first time.
+Alhazen has two modes of operation. Choose the one that fits your workflow:
+
+| Mode | Use When | Guide |
+|------|----------|-------|
+| **A. Claude Code (local)** | Development, exploration, one-off analysis | This page |
+| **B. OpenClaw (persistent)** | Overnight foraging, Telegram notifications, always-on | [[Deployment]] |
+
+This page covers **Mode A**: running Alhazen interactively with Claude Code on your local machine.
 
 ## Prerequisites
 
@@ -32,92 +39,128 @@ uv sync --all-extras
 ### 3. Start TypeDB
 
 ```bash
-docker compose -f docker-compose-typedb.yml up -d
+make db-start
 ```
 
-This starts TypeDB on port 1729. The database schema will be initialized automatically when you first use the system.
+This starts TypeDB on port 1729. The database schema initializes automatically on first use.
 
-### 4. Verify Installation
-
-Open Claude Code in the project directory:
+### 4. Open Claude Code
 
 ```bash
 claude
 ```
 
-Try a simple command:
+Claude reads the skill files from `.claude/skills/` and is ready to work.
 
-```
-You: What skills are available?
-Claude: [Lists available skills: /jobhunt, /epmc-search, /typedb-notebook, /domain-modeling]
-```
+## Development Workflow: A → B → C
+
+As your usage matures, you can progress to more persistent deployments:
+
+| Stage | Setup | Best For |
+|-------|-------|----------|
+| **A. Local Claude Code** | This page | Skill development, ad hoc analysis |
+| **B. OpenClaw on Mac Mini** | [[Deployment: Mac Mini Native]] + [[Deployment]] | Persistent foraging, Telegram triage |
+| **C. OpenClaw on VPS** | [[Deployment]] (VPS section) | Always-on, cloud-hosted |
 
 ## Your First Session
 
 ### Example 1: Job Hunting
 
+Add and analyze a job posting:
+
 ```
-You: I'm looking for ML engineering jobs. Here's one I found:
-     https://boards.greenhouse.io/company/jobs/12345
+You: I found a job at Anthropic:
+     https://boards.greenhouse.io/anthropic/jobs/123456
 
 Claude: I'll ingest and analyze this posting...
 
-[Claude fetches the job description, extracts requirements,
-and creates a fit analysis based on your profile]
+[Fetches the job description]
+[Extracts company info, requirements, qualifications]
+[Compares against your skill profile]
+[Creates fit analysis with gap identification]
+
+## Analysis: Research Engineer at Anthropic
+
+**Your Fit: 82%**
+
+| Requirement | Level | You | Match |
+|-------------|-------|-----|-------|
+| Python | Required | Strong | ✓ |
+| ML Systems | Required | Strong | ✓ |
+| Distributed Systems | Required | Some | △ |
+| Rust | Preferred | None | ✗ |
+
+Key Gap: Distributed systems is required; recommend DDIA + MIT 6.824.
+
+Want me to set a priority level for this position?
 ```
 
-### Example 2: Literature Research
+### Example 2: Rare Disease Investigation
+
+Investigate a rare disease from its MONDO ID:
 
 ```
-You: Search for papers about CRISPR delivery mechanisms
+You: Investigate NGLY1 deficiency for me
 
-Claude: [Searches Europe PMC, returns results]
+Claude: I'll search for the MONDO ID and build a knowledge graph...
 
-Found 1,247 papers. Here are the top 10 by citation count...
+[Searches Monarch Initiative for "NGLY1 deficiency"]
+[Finds MONDO:0800044]
+[Initializes disease entity in TypeDB]
+[Ingests HPO phenotypes, causal genes, MONDO hierarchy]
+[Queries ClinicalTrials.gov for active trials]
 
-You: Add the top 5 to a collection called "CRISPR Delivery Review"
+## NGLY1 Deficiency (MONDO:0800044)
 
-Claude: [Creates collection, adds papers with metadata]
+**Causal Gene:** NGLY1 (HGNC:17646) — total-loss mechanism
+**Phenotypes:** 167 HPO terms; core: alacrima, global dev delay, seizures
+**Hierarchy:** Congenital disorder of deglycosylation → rare disease
+**Clinical Trials:** 2 active trials
+
+What sensemaking would you like? I can analyze the mechanism,
+therapeutic landscape, or differential diagnosis.
 ```
 
-### Example 3: Knowledge Notes
+### Example 3: Build Your Skill Profile (for Job Hunting)
+
+Before analyzing jobs, set up your skill profile for gap analysis:
 
 ```
-You: Remember that the Smith et al. 2024 paper found lipid nanoparticles
-     were 3x more effective than viral vectors for liver targeting
+You: My skills are:
+     - Python: strong (5 years production)
+     - Machine Learning: strong (built models at CZI)
+     - Kubernetes: some (deployed but not configured)
+     - Rust: learning (started last month)
 
-Claude: [Stores this finding in the knowledge graph with provenance]
+Claude: [Creates skill profile with levels]
 
-Noted. I've stored this finding linked to the Smith et al. paper.
+Added 4 skills to your profile. I'll use these for fit analysis.
 ```
 
 ## Dashboard
 
-The project includes a Next.js dashboard for visualizing your knowledge graph:
+The project includes a Next.js dashboard for visualizing your job search:
 
 ```bash
-cd dashboard
-npm install
-npm run dev
+make dashboard-dev   # starts on http://localhost:3000
 ```
 
-Visit `http://localhost:3000` to see:
-- **Pipeline Board**: Kanban view of job applications
-- **Skills Matrix**: Gap analysis across positions
-- **Learning Plan**: Resources linked to skill gaps
+Views:
+- **Pipeline Board** (`/jobhunt`) — Kanban view by application status
+- **Position Detail** (`/jobhunt/position/{id}`) — Requirements, notes, fit score
+- **Skills Matrix** — Gap analysis across positions
 
 ## Environment Variables
 
-You can customize TypeDB connection settings:
-
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `TYPEDB_HOST` | localhost | TypeDB server hostname |
-| `TYPEDB_PORT` | 1729 | TypeDB server port |
-| `TYPEDB_DATABASE` | alhazen_notebook | Database name |
+| `TYPEDB_HOST` | `localhost` | TypeDB server hostname |
+| `TYPEDB_PORT` | `1729` | TypeDB server port |
+| `TYPEDB_DATABASE` | `alhazen_notebook` | Database name |
 
 ## Next Steps
 
-- Read about [[Design Concepts]] to understand the architecture
-- Explore individual skills for detailed usage
-- Learn about the [[History]] behind the project name
+- **Jobhunt**: See [[Skills: Jobhunt]] for the automated forager, full sensemaking workflow, and OpenClaw cron setup
+- **Rare Disease**: See [[Skills: Rare Disease]] for the full 5-phase curation workflow
+- **Deploy persistently**: Follow [[Deployment]] to set up OpenClaw for overnight foraging
+- **Architecture**: Read [[Design Concepts]] to understand the curation philosophy and TypeDB role

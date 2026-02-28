@@ -4,6 +4,8 @@
 
 **Getting Started**
 * [[Getting Started]]
+* [[Deployment]]
+* [[Deployment: Mac Mini Native]]
 * [[OpenClaw Configuration]]
 * [[Design Concepts]]
 * [[Dashboard Organization]]
@@ -13,6 +15,11 @@
 
 **Skills**
 * [[Skills: Jobhunt]]
+* [[Skills: Rare Disease]]
+
+---
+
+**Experimental Skills**
 * [[Skills: EPMC Search]]
 * [[Skills: APM]]
 * [[Skills: TechRecon]]

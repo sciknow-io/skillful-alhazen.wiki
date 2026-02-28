@@ -1,6 +1,6 @@
 # Skillful-Alhazen
 
-**A TypeDB-powered scientific knowledge notebook, built on Claude Code**
+**A TypeDB-powered agentic knowledge notebook for developers — run interactively with Claude Code or deployed persistently via OpenClaw**
 
 > *"The duty of the man who investigates the writings of scientists, if learning the truth is his goal, is to make himself an enemy of all that he reads, and, applying his mind to the core and margins of its content, attack it from every side."*
 >
@@ -8,65 +8,109 @@
 
 ## What is Alhazen?
 
-Alhazen is a **curation system** that helps researchers make sense of information—not just store it. You interact with Claude through natural language, and Claude handles all the complexity of storing, querying, and reasoning over your knowledge graph.
+Alhazen is an **agentic curation system**: Claude Code talks to a TypeDB knowledge graph, runs Python scripts, and builds structured understanding from unstructured sources — job postings, disease databases, scientific literature. You never write TypeQL or call APIs directly. Claude handles all of it.
 
-The system combines:
-- **Claude Code** as the agentic interface—you talk to Claude, Claude does the work
-- **TypeDB** as the knowledge graph backend (you never touch it directly)
-- **Skills** for domain-specific workflows (literature review, job hunting, etc.)
+The system has three layers:
+
+- **Claude Code** — the agentic interface. You talk to Claude; Claude does the work.
+- **TypeDB** — the knowledge graph backend, acting as the ontological memory. Schema-first design means concepts are defined before data is stored.
+- **Skills** — domain-specific modules combining a TypeDB schema namespace, Python scripts, and a SKILL.md instruction file.
+
+## Two Ways to Run Alhazen
+
+### A. Claude Code (Interactive / Development)
+
+Open a Claude Code session in the project directory. Claude reads the skill files, calls Python scripts, and stores results in TypeDB. Best for exploration, sensemaking, and building new skills.
+
+```bash
+cd skillful-alhazen
+make db-start    # start TypeDB
+claude           # open Claude Code
+```
+
+### B. OpenClaw (Persistent / Production)
+
+[OpenClaw](https://github.com/GullyBurns/openclaw) deploys Alhazen as a persistent service — cron-scheduled foraging, Telegram notifications, always-on knowledge accumulation. No laptop required.
+
+```
+Telegram → OpenClaw → Claude Code → TypeDB
+                    ↑
+              cron forager (nightly)
+```
+
+See [[Deployment]] for the progression from local dev to OpenClaw on Mac Mini to OpenClaw on a VPS.
+
+## Production Skills
+
+These two skills are production-ready for external data and persistent workflows:
+
+| Skill | Description | OpenClaw Use |
+|-------|-------------|--------------|
+| [[Skills: Jobhunt]] | Track job applications — automated forager, fit analysis, skill gap identification | Nightly forager cron, Telegram triage notifications |
+| [[Skills: Rare Disease]] | Build 360° disease knowledge graphs from MONDO IDs — phenome, genome, therapeutome | Batch ingestion from disease lists |
+
+## Experimental Skills
+
+These skills are internal explorations and development tools:
+
+| Skill | Description |
+|-------|-------------|
+| [[Skills: EPMC Search]] | Search Europe PMC for scientific papers |
+| [[Skills: APM]] | Patient-centric rare disease investigation (Algorithm for Precision Medicine) |
+| [[Skills: TechRecon]] | Technology landscape reconnaissance |
+| [[Skills: TypeDB Notebook]] | Core knowledge operations (remember, recall, organize) |
+| [[Skills: Domain Modeling]] | Meta-skill for designing new domain skills |
+
+## Why TypeDB?
+
+TypeDB is not just a document store — it's the **ontological foundation** of Alhazen. The schema defines the concepts Claude reasons with:
+
+```
+identifiable-entity (abstract root)
+├── domain-thing              # Real-world objects: diseases, genes, companies, jobs
+├── collection                # Typed sets: investigations, search campaigns, corpora
+└── information-content-entity (abstract)
+    ├── artifact              # Raw captured content (API responses, HTML, PDFs)
+    ├── fragment              # Extracted pieces (requirements, phenotype associations)
+    └── note                  # Claude's analysis (fit scores, mechanism notes, syntheses)
+```
+
+This hierarchy guides skill design: **a gene or a job posting is not information content**. Only artifacts, fragments, and notes carry content. Domain objects are what you reason *about*; ICEs are what you reason *with*.
+
+TypeDB's pattern-matching queries let Claude reason across skill boundaries — for example, linking a rare disease investigation (rare-disease skill) to a patient case (APM skill) via shared MONDO IDs.
+
+## Quick Example: Overnight Forager
+
+With OpenClaw deployed on a Mac Mini:
+
+```
+10pm:  cron job triggers → job_forager.py heartbeat
+       → searches Greenhouse, LinkedIn, Remotive
+       → filters by your skill profile (min relevance 0.3)
+       → stores 12 new candidates in TypeDB
+
+10am:  you open Telegram
+       → "12 new job candidates found overnight"
+       → tap to triage: promote 3, dismiss 9
+
+Later: Claude Code session
+       → "Analyze the 3 promoted candidates"
+       → Claude reads JD artifacts, runs sensemaking workflow
+       → fit scores, skill gap notes, company research stored
+```
 
 ## Documentation
 
 | Document | Description |
 |----------|-------------|
 | [[Getting Started]] | Installation and first steps |
-| [[Skill Architecture]] | **How to build skills** - the three-component pattern |
-| [[Dashboard Organization]] | How the multi-skill Next.js dashboard is structured |
-| [[Schema Reference]] | **TypeDB schema docs** - type hierarchy, ER diagrams, query examples |
+| [[Deployment]] | Local → Mac Mini → VPS progression |
+| [[OpenClaw Configuration]] | Gateway, cron jobs, Tailscale Serve |
+| [[Skill Architecture]] | How to build skills — the three-component pattern |
 | [[Design Concepts]] | Architecture and design principles |
+| [[Schema Reference]] | TypeDB schema docs — type hierarchy, ER diagrams, query examples |
+| [[Dashboard Organization]] | Next.js dashboard structure |
 | [[History]] | The story of Ibn al-Haytham and project origins |
-
-### Building Skills
-
-Skills are vertical slices combining **schema**, **SKILL.md + script**, and optionally a **dashboard**. See [[Skill Architecture]] for the complete guide, or start with the template at `.claude/skills/_template/`.
-
-## Available Skills
-
-| Skill | Description |
-|-------|-------------|
-| [[Skills: Jobhunt]] | Track job applications with fit analysis and skill gap identification |
-| [[Skills: EPMC Search]] | Search Europe PMC for scientific papers |
-| [[Skills: TypeDB Notebook]] | Core knowledge operations (remember, recall, organize) |
-| [[Skills: Domain Modeling]] | Meta-skill for designing new domain skills |
-| [[Skills: APM]] | Investigate rare diseases using the Algorithm for Precision Medicine |
-
-## Quick Example
-
-```
-You: I found an interesting job posting at https://example.com/senior-ml-engineer
-
-Claude: I'll ingest and analyze this posting...
-
-[Fetches the job description]
-[Extracts company info, requirements, qualifications]
-[Compares against your skill profile]
-[Creates fit analysis with gap identification]
-
-## Analysis: Senior ML Engineer at ExampleCorp
-
-**Your Fit: 78%**
-
-| Requirement | Level | You | Match |
-|-------------|-------|-----|-------|
-| Python | Required | Strong | ✓ |
-| PyTorch | Required | Some | △ |
-| Distributed Systems | Required | None | ✗ |
-
-**Key Gap:** Distributed systems is required but you have no experience.
-I've added learning resources for this skill.
-
-Want me to set a priority level for this position?
-```
 
 ## Links
 
