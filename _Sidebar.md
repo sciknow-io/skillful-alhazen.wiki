@@ -20,21 +20,14 @@
 ---
 
 **Experimental Skills**
-* [[Skills: EPMC Search]]
-* [[Skills: APM]]
-* [[Skills: TechRecon]]
 * [[Skills: TypeDB Notebook]]
-* [[Skills: Domain Modeling]]
 
 ---
 
 **Schema Reference**
 * [[Schema Reference]]
 * [[Schema: Core]]
-* [[Schema: Scientific Literature]]
 * [[Schema: Job Hunting]]
-* [[Schema: Precision Medicine]]
-* [[Schema: Tech Recon]]
 
 ---
 

@@ -2,18 +2,18 @@
 
 The `/rare-disease` skill builds a comprehensive 360° knowledge graph for any rare disease starting from a MONDO ID. It pulls curated phenotypes, causal genes, similar diseases, clinical trials, and drug candidates from Monarch Initiative, ClinicalTrials.gov, and ChEMBL. Claude synthesizes the mechanism, diagnostic criteria, therapeutic landscape, and research gaps.
 
-## Philosophy: Disease-Centric vs. Patient-Centric
+## Philosophy: Disease-Centric
 
-Unlike APM — which starts from a patient case and works toward a diagnosis — this skill starts from a known disease and builds outward:
+This skill starts from a known disease (MONDO ID) and builds outward to a full 360° profile. This is the opposite of a patient-centric workflow (which starts from symptoms and works toward a diagnosis):
 
-| APM | rare-disease |
-|-----|--------------|
+| Patient-centric | rare-disease |
+|-----------------|--------------|
 | Patient case → diagnosis | MONDO ID → full disease profile |
 | Symptom-driven | Disease-driven |
 | Diagnostic reasoning chain | Phenome + genome + therapeutome |
 | Single patient focus | Population-level disease characterization |
 
-The mechanism model is **shared with APM** (total-loss, partial-loss, gain-of-function, dominant-negative, toxification), enabling cross-skill reasoning when an APM patient case leads to a confirmed MONDO disease.
+The skill uses a structured **mechanism model** (total-loss, partial-loss, gain-of-function, dominant-negative, toxification) defined in the TypeDB schema, making mechanism classification a first-class concept rather than free text.
 
 ## Data Sources
 
@@ -309,21 +309,6 @@ uv run python .claude/skills/rare-disease/rare_disease.py build-corpus \
 # → prints epmc-search commands to run
 ```
 
-### Link to APM Patient Cases
-
-When an APM case reaches a molecular diagnosis matching a MONDO disease:
-
-```bash
-# Check if a rare-disease profile exists
-uv run python .claude/skills/rare-disease/rare_disease.py search-disease \
-    --query "<APM disease name>"
-
-# If found, pull the therapeutome for treatment options
-uv run python .claude/skills/rare-disease/rare_disease.py show-therapeutome \
-    --id $DISEASE_ID
-```
-
-The mechanism model (total-loss, partial-loss, gain-of-function, etc.) is shared between APM and rare-disease, enabling direct comparison when the same disease appears in both contexts.
 
 ## End-to-End Example: NGLY1 Deficiency
 

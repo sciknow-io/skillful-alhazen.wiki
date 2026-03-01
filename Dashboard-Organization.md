@@ -68,7 +68,6 @@ Folders wrapped in parentheses like `(jobhunt)` are [Next.js route groups](https
 | Route Group | Layout Metadata | URL Prefix |
 |---|---|---|
 | `(jobhunt)` | "Job Hunt Dashboard \| Skillful-Alhazen" | `/` (root) |
-| `(techrecon)` | "TechRecon Dashboard \| Skillful-Alhazen" | `/techrecon` |
 
 ### Three-Layer Pattern
 
@@ -91,7 +90,6 @@ Components are namespaced by skill under `components/`:
 
 - `components/ui/` — Shared shadcn/ui primitives (Button, Card, Badge, Table, etc.)
 - `components/jobhunt/` — Jobhunt-specific components
-- `components/techrecon/` — TechRecon-specific components
 
 If a component is reusable across skills, it belongs in a shared location. Currently all domain components are skill-specific.
 
@@ -160,4 +158,3 @@ If a component is reusable across skills, it belongs in a shared location. Curre
 
 - [[Skill Architecture]] — The three-component pattern (Schema + Skill + Dashboard)
 - [[Skills: Jobhunt]] — Jobhunt skill documentation
-- [[Skills: TechRecon]] — TechRecon skill documentation

@@ -265,7 +265,7 @@ This query works because the schema explicitly declares:
 collection plays addresses-requirement:resource;
 ```
 
-Another example: APM and rare-disease share a mechanism model (total-loss, partial-loss, etc.), so Claude can apply the same reasoning framework when a patient case leads to a known MONDO disease — the schema encodes this shared vocabulary.
+Another example: the rare-disease skill defines a shared mechanism model (total-loss, partial-loss, gain-of-function, etc.) in the schema. Any future skill dealing with genetic disease can reuse this vocabulary directly — the schema encodes it as a first-class concept rather than a free-text convention.
 
 ---
 

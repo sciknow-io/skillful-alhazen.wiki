@@ -60,9 +60,7 @@ classDiagram
 | Namespace | Description | Entities | Relations | Attributes |
 |-----------|-------------|----------|-----------|------------|
 | [[Schema: Core]] | The foundational Alhazen Notebook Model — identifiable-entity hierarch... | 16 | 20 | 36 |
-| [[Schema: Scientific Literature]] | Domain-specific subtypes for scientific literature analysis: papers, d... | 25 | 4 | 25 |
 | [[Schema: Job Hunting]] | Job hunting and career management: positions, companies, skill gaps, l... | 20 | 4 | 28 |
-| [[Schema: Precision Medicine]] | Rare disease investigation following Matt Might's APM: diagnostic phas... | 35 | 13 | 47 |
 
 ## Agent & Classification Subsystem
 

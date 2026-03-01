@@ -26,7 +26,7 @@ The system has three layers:
 - **TypeDB** — the knowledge graph backend, acting as the ontological memory. 
 - **Skills** — domain-specific modules combining a TypeDB schema namespace, Python scripts, a SKILL.md file to help decide which skills should be used for a given task, a USAGE.md instruction file to describe how to perform the task itself. Finally, a dashboard component that displays the relevant data being captured.
 
-## Two Ways to Run Alhazen
+## Three Ways to Run Alhazen
 
 ### A. Claude Code (Interactive / Development)
 
@@ -38,15 +38,14 @@ make db-start    # start TypeDB
 claude           # open Claude Code
 ```
 
-### B. OpenClaw (Persistent / Production)
+### B. OpenClaw (Dedicated Mac Mini)
 
-OpenClaw deploys Alhazen as a persistent service — cron-scheduled foraging, Telegram notifications, always-on knowledge accumulation. No laptop required.
+By running Alhazen on a dedicated MacMini system, you install the Claude version in your local environment, but run OpenClaw in a separate user account with no access to your personal workspace — This setup provides access to OpenClaw (access via messaging + cron + heartbeat functions) in a development environment with some security hardening. 
 
-```
-Telegram → OpenClaw → Claude Code → TypeDB
-                    ↑
-              cron forager (nightly)
-```
+### C. OpenClaw (Virtual Private Server)
+
+Deploy a full Alhazen instance to a dedicated remote server for maximum security. This is Alhazen as a persistent service — cron-scheduled foraging, Telegram notifications, always-on knowledge accumulation. No laptop required.
+
 
 See [[Deployment]] for the progression from local dev to OpenClaw on Mac Mini to OpenClaw on a VPS.
 

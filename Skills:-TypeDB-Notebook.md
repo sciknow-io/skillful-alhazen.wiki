@@ -199,7 +199,6 @@ Last week you added:
 The typedb-notebook skill underlies other skills:
 
 - [[Skills: Jobhunt]] uses it for companies, positions, and notes
-- [[Skills: EPMC Search]] uses it for papers and collections
-- [[Skills: Domain Modeling]] extends its schema for new domains
+- [[Skills: Rare Disease]] uses it for diseases, genes, and phenotypes
 
 Think of it as the operating system for your knowledge graph.
