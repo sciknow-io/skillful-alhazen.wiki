@@ -16,46 +16,23 @@ dashboard/src/
 │   │   ├── position/[id]/page.tsx    ← URL: /position/:id
 │   │   └── collection/[id]/page.tsx  ← URL: /collection/:id
 │   │
-│   ├── (techrecon)/                  ← route group (not in URL)
-│   │   ├── layout.tsx                ← techrecon metadata
-│   │   └── techrecon/
-│   │       ├── page.tsx              ← URL: /techrecon
-│   │       ├── system/[id]/page.tsx  ← URL: /techrecon/system/:id
-│   │       ├── architecture/[id]/    ← URL: /techrecon/architecture/:id
-│   │       ├── artifact/[id]/        ← URL: /techrecon/artifact/:id
-│   │       ├── component/[id]/       ← URL: /techrecon/component/:id
-│   │       └── concept/[id]/         ← URL: /techrecon/concept/:id
-│   │
 │   └── api/
 │       ├── jobhunt/                  ← jobhunt API routes
-│       │   ├── pipeline/route.ts
-│       │   ├── position/[id]/route.ts
-│       │   └── ...
-│       └── techrecon/                ← techrecon API routes
-│           ├── systems/route.ts
-│           ├── system/[id]/route.ts
+│           ├── pipeline/route.ts
+│           ├── position/[id]/route.ts
 │           └── ...
 │
 ├── components/
 │   ├── ui/                           ← shared shadcn/ui primitives
 │   ├── jobhunt/                      ← jobhunt-specific components
-│   │   ├── pipeline-board.tsx
-│   │   ├── skills-matrix.tsx
-│   │   ├── stats-overview.tsx
-│   │   ├── learning-plan.tsx
-│   │   └── candidates-table.tsx
-│   └── techrecon/                    ← techrecon-specific components
-│       ├── badges.tsx
+│       ├── pipeline-board.tsx
+│       ├── skills-matrix.tsx
 │       ├── stats-overview.tsx
-│       ├── systems-grid.tsx
-│       ├── architecture-map.tsx
-│       ├── artifact-viewer.tsx
-│       ├── notes-list.tsx
-│       └── tag-chips.tsx
+│       ├── learning-plan.tsx
+│       └── candidates-table.tsx
 │
 └── lib/
     ├── jobhunt.ts                    ← jobhunt CLI wrapper
-    ├── techrecon.ts                  ← techrecon CLI wrapper
     └── utils.ts                      ← shared utilities
 ```
 

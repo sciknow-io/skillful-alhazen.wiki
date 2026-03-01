@@ -1,6 +1,6 @@
 # OpenClaw Configuration
 
-Skillful-Alhazen is designed to run as a persistent agent via [OpenClaw](https://docs.openclaw.ai) — a daemon that gives Claude Code always-on connectivity to messaging platforms (Telegram, Discord, etc.), scheduled tasks, and background processing.
+Skillful-Alhazen is designed to run as a persistent agent via [OpenClaw](https://docs.openclaw.ai) — an agent platform that provides always-on connectivity to messaging platforms (Telegram, Discord, etc.), scheduled tasks, and background processing.
 
 This guide covers installing OpenClaw to work with skillful-alhazen, hardening the deployment for security, and accessing dashboards remotely via Tailscale.
 
@@ -717,30 +717,30 @@ If the user isolation setup causes issues, full rollback takes under 2 minutes:
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                   Your Devices                       │
-│              (phone, laptop, etc.)                    │
+│                   Your Devices                      │
+│              (phone, laptop, etc.)                  │
 └──────────────────────┬──────────────────────────────┘
                        │ Tailscale (encrypted, authenticated)
                        ▼
 ┌─────────────────────────────────────────────────────┐
-│                  Mac Mini / Server                    │
-│                                                      │
+│                  Mac Mini / Server                  │
+│                                                     │
 │  ┌──────────────┐  ┌───────────┐  ┌──────────────┐  │
-│  │ OpenClaw     │  │ Tailscale │  │ Docker        │  │
-│  │ Gateway      │  │  Serve    │  │               │  │
-│  │ (service     │  │           │  │ ┌──────────┐  │  │
-│  │  user)       │  │ :8080 ──▶─│──│─│ Hub      │  │  │
-│  │              │  │ :3001 ──▶─│──│─│ Dashboard│  │  │
-│  │ Telegram     │  │           │  │ │ TypeDB   │  │  │
-│  │ Cron         │  │           │  │ └──────────┘  │  │
+│  │ OpenClaw     │  │ Tailscale │  │ Docker       │  │
+│  │ Gateway      │  │  Serve    │  │              │  │
+│  │ (service     │  │           │  │ ┌──────────┐ │  │
+│  │  user)       │  │ :8080 ──▶─│──│─│ Hub      │ │  │
+│  │              │  │ :3001 ──▶─│──│─│ Dashboard│ │  │
+│  │ Telegram     │  │           │  │ │ TypeDB   │ │  │
+│  │ Cron         │  │           │  │ └──────────┘ │  │
 │  │ Sessions     │  └───────────┘  └──────────────┘  │
-│  └──────────────┘                                    │
-│         │ read-only ACL                              │
-│         ▼                                            │
-│  ┌──────────────┐                                    │
-│  │ Skill Repo   │  (owned by your login user)        │
-│  │ (read-only)  │                                    │
-│  └──────────────┘                                    │
+│  └──────────────┘                                   │
+│         │ read-only ACL                             │
+│         ▼                                           │
+│  ┌──────────────┐                                   │
+│  │ Skill Repo   │  (owned by your login user)       │
+│  │ (read-only)  │                                   │
+│  └──────────────┘                                   │
 └─────────────────────────────────────────────────────┘
 ```
 

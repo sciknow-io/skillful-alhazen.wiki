@@ -4,7 +4,7 @@ This page covers **Stage B and C** of the A→B→C workflow: deploying OpenClaw
 
 > **Relationship to [[OpenClaw Configuration]]**: That page covers manual OpenClaw setup with security hardening tiers. This page documents the **automated `deploy.sh` approach** that provisions the entire stack — including OpenClaw, TypeDB, MCP server, dashboard, LiteLLM, and Squid proxy — from scratch using Ansible.
 
-The main production use cases for a persistent deployment are the **[[Skills: Jobhunt|jobhunt forager]]** (nightly job discovery via cron) and **[[Skills: Rare Disease|rare-disease]]** batch ingestion pipelines. See [[Getting Started]] for Stage A (local Claude Code).
+The main production use cases for a persistent deployment are the **[[Skills: Jobhunt]]** (nightly job discovery via cron) and **[[Skills: Rare Disease]]** batch ingestion pipelines. See [[Getting Started]] for Stage A (local Claude Code).
 
 ---
 
@@ -197,8 +197,6 @@ Agent  ──LITELLM_MASTER_KEY──▶  LiteLLM  ──REAL_API_KEY──▶  
 | **Reboot persistence** | `loginctl enable-linger` | Docker Desktop auto-starts |
 | **Monitoring** | systemd timer (weekly) | launchd plist (weekly) |
 | **Security posture** | Full: UFW + Fail2Ban + SSH + rootless Podman | Lighter: pf + SSH key-only |
-
-> **Mac Mini detail page**: See [[Deployment: Mac Mini Native]] for the full native-services architecture, service management commands, config file locations, and a complete troubleshooting guide covering all known startup issues.
 
 ### What the Mac Mini Deploy Does
 
@@ -415,8 +413,6 @@ Valid Anthropic model IDs: `claude-sonnet-4-6`, `claude-opus-4-6`, `claude-haiku
 | Telegram `HTTP 400 no_db_connection` (macmini native) | LiteLLM needs DB bypass setting | Add `allow_requests_on_db_unavailable: true` to `general_settings` in litellm-config.yaml; restart LiteLLM |
 | Telegram `HTTP 500` (macmini native) | `prisma` module missing from LiteLLM install | `sudo -u openclaw uv tool install --force --with prisma 'litellm[proxy]'` |
 | MCP service crash-loops silently (macmini native) | launchd scheduling issue on first boot | `sudo launchctl kickstart -k system/com.alhazen.mcp` |
-
-> **Mac Mini native deployment** has additional failure modes. See [[Deployment: Mac Mini Native]] for the full troubleshooting guide.
 
 ---
 

@@ -60,7 +60,7 @@ As your usage matures, you can progress to more persistent deployments:
 | Stage | Setup | Best For |
 |-------|-------|----------|
 | **A. Local Claude Code** | This page | Skill development, ad hoc analysis |
-| **B. OpenClaw on Mac Mini** | [[Deployment: Mac Mini Native]] + [[Deployment]] | Persistent foraging, Telegram triage |
+| **B. OpenClaw on Mac Mini** | [[Deployment]] | Persistent foraging, Telegram triage |
 | **C. OpenClaw on VPS** | [[Deployment]] (VPS section) | Always-on, cloud-hosted |
 
 ## Your First Session

@@ -5,7 +5,6 @@
 **Getting Started**
 * [[Getting Started]]
 * [[Deployment]]
-* [[Deployment: Mac Mini Native]]
 * [[OpenClaw Configuration]]
 * [[Design Concepts]]
 * [[Dashboard Organization]]
