@@ -8,12 +8,12 @@ A **skill** in Skillful-Alhazen is a complete vertical slice that enables an age
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                         SKILL ARCHITECTURE                                   │
+│                         SKILL ARCHITECTURE                                  │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
-│   (A) TypeDB Schema              (B) Skill Definition        (C) Dashboard   │
+│                                                                             │
+│   (A) TypeDB Schema              (B) Skill Definition        (C) Dashboard  │
 │   ┌──────────────┐              ┌──────────────────┐        ┌────────────┐  │
-│   │   <domain>   │              │    SKILL.md      │        │  Next.js   │  │
+│   │   <domain>   │              │ SKILL.md/USAGE.md│        │  Next.js   │  │
 │   │     .tql     │◄────────────►│  <domain>.py     │◄──────►│   Pages    │  │
 │   └──────────────┘              └──────────────────┘        └────────────┘  │
 │         │                              │                          │         │
@@ -21,14 +21,14 @@ A **skill** in Skillful-Alhazen is a complete vertical slice that enables an age
 │   Defines types,               Commands for                 Visual UI for   │
 │   attributes,                  ingestion, query,            pipeline views, │
 │   relations                    sensemaking                  matrices, etc.  │
-│                                                                              │
+│                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
 | Component | Location | Purpose |
 |-----------|----------|---------|
 | **TypeDB Schema** | `local_resources/typedb/namespaces/<domain>.tql` | Data model (entities, attributes, relations) |
-| **Skill Definition** | `.claude/skills/<domain>/SKILL.md` + `<domain>.py` | Agent's interface and CLI script |
+| **Skill Definition** | `.claude/skills/<domain>/SKILL.md` + `USAGE.md` + `<domain>.py` | Agent's interface and CLI script |
 | **Dashboard** (optional) | `dashboard/src/app/` + `dashboard/src/lib/` | Web UI for visualization and interaction |
 
 ## Component Details
@@ -91,21 +91,22 @@ position-at-company sub relation,
 
 ---
 
-### (B) Skill Definition (SKILL.md + Script)
+### (B) Skill Definition (SKILL.md + USAGE.md + Script)
 
-The skill definition has two parts:
-1. **SKILL.md** - Instructions for the agent on how to use the skill
-2. **Python script** - CLI tool that handles TypeDB operations
+The skill definition has three parts:
+1. **SKILL.md** - Trigger conditions and brief command overview, loaded at startup
+2. **USAGE.md** - Full step-by-step instructions, loaded when executing the skill
+3. **Python script** - CLI tool that handles TypeDB operations
 
-**Location:** `.claude/skills/<domain>/SKILL.md` and `.claude/skills/<domain>/<domain>.py`
+**Location:** `.claude/skills/<domain>/`
 
 #### SKILL.md
 
+Loaded into the agent's context **at startup** — kept intentionally short. OpenClaw loads all registered SKILL.md files on every session, so long files would bloat the context even for unrelated tasks.
+
 Tells the agent:
 - When to use the skill (triggers)
-- What commands are available
-- How to perform sensemaking workflows
-- Data model reference
+- Brief command overview
 
 **Structure:**
 ```markdown
@@ -116,10 +117,21 @@ description: One-line description
 
 # <Domain> Skill
 
-## Philosophy (how it follows curation pattern)
+## When to Use
+## Quick Command Reference
+```
+
+#### USAGE.md
+
+Loaded **on demand**, when the agent is actually executing the skill. Contains everything needed to carry out the full workflow.
+
+**Structure:**
+```markdown
+# <Domain> Usage
+
 ## Prerequisites
-## Commands Reference
 ## Sensemaking Workflow (Agent reasoning steps)
+## Detailed Command Reference
 ## Data Model
 ## TypeQL Examples
 ```
@@ -325,11 +337,15 @@ USER REQUEST
   - Update commands (status, tags)
   - Output JSON, errors to stderr
 
-- [ ] **Write SKILL.md**
+- [ ] **Write SKILL.md** (short — loaded at startup)
   - Frontmatter (name, description)
+  - Trigger conditions
+  - Brief command overview
+
+- [ ] **Write USAGE.md** (full — loaded on demand)
   - Philosophy/pattern explanation
   - Prerequisites
-  - Command reference
+  - Detailed command reference
   - Sensemaking workflow
   - Data model summary
 
@@ -345,7 +361,8 @@ USER REQUEST
 ### Template
 
 A skill template is available at `.claude/skills/_template/` with:
-- `SKILL.md` - SKILL.md boilerplate
+- `SKILL.md` - Short trigger/overview boilerplate
+- `USAGE.md` - Full workflow boilerplate
 - `template.py` - Script boilerplate
 - `schema.tql` - TypeDB schema template
 - `README.md` - Usage instructions
