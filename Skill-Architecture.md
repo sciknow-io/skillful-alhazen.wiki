@@ -4,7 +4,7 @@ This document describes the three-component architecture used to build domain sk
 
 ## Overview
 
-A **skill** in Skillful-Alhazen is a complete vertical slice that enables Claude to work with a specific knowledge domain (job hunting, literature review, etc.). Each skill consists of three interconnected components and includes **portability features** to work across multiple AI agent frameworks:
+A **skill** in Skillful-Alhazen is a complete vertical slice that enables an agent to work with a specific knowledge domain (job hunting, literature review, etc.). Each skill consists of three interconnected components and includes **portability features** to work across multiple AI agent frameworks:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -28,7 +28,7 @@ A **skill** in Skillful-Alhazen is a complete vertical slice that enables Claude
 | Component | Location | Purpose |
 |-----------|----------|---------|
 | **TypeDB Schema** | `local_resources/typedb/namespaces/<domain>.tql` | Data model (entities, attributes, relations) |
-| **Skill Definition** | `.claude/skills/<domain>/SKILL.md` + `<domain>.py` | Claude's interface and CLI script |
+| **Skill Definition** | `.claude/skills/<domain>/SKILL.md` + `<domain>.py` | Agent's interface and CLI script |
 | **Dashboard** (optional) | `dashboard/src/app/` + `dashboard/src/lib/` | Web UI for visualization and interaction |
 
 ## Component Details
@@ -94,14 +94,14 @@ position-at-company sub relation,
 ### (B) Skill Definition (SKILL.md + Script)
 
 The skill definition has two parts:
-1. **SKILL.md** - Instructions for Claude on how to use the skill
+1. **SKILL.md** - Instructions for the agent on how to use the skill
 2. **Python script** - CLI tool that handles TypeDB operations
 
 **Location:** `.claude/skills/<domain>/SKILL.md` and `.claude/skills/<domain>/<domain>.py`
 
 #### SKILL.md
 
-Tells Claude:
+Tells the agent:
 - When to use the skill (triggers)
 - What commands are available
 - How to perform sensemaking workflows
@@ -119,20 +119,20 @@ description: One-line description
 ## Philosophy (how it follows curation pattern)
 ## Prerequisites
 ## Commands Reference
-## Sensemaking Workflow (Claude's reasoning steps)
+## Sensemaking Workflow (Agent reasoning steps)
 ## Data Model
 ## TypeQL Examples
 ```
 
 #### Python Script
 
-Handles all TypeDB operations. Claude calls this script; the script talks to TypeDB.
+Handles all TypeDB operations. The agent calls this script; the script talks to TypeDB.
 
 **Key design principles:**
 - **JSON output** to stdout (for parsing)
 - **Errors/progress** to stderr
 - **argparse subcommands** for each operation
-- **No parsing/sensemaking** - scripts do data operations, Claude does reasoning
+- **No parsing/sensemaking** - scripts do data operations, the agent does reasoning
 
 **Script structure:**
 ```python
@@ -169,8 +169,8 @@ if __name__ == "__main__":
 
 **Separation of concerns:**
 
-| Script Does | Claude Does |
-|-------------|-------------|
+| Script Does | Agent Does |
+|-------------|------------|
 | Fetch URLs | Read and comprehend content |
 | Store raw artifacts | Extract entities and relations |
 | Run TypeDB queries | Create notes with analysis |
@@ -270,7 +270,7 @@ USER REQUEST
      │
      ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                         CLAUDE                                   │
+│                          AGENT                                   │
 │  1. Reads SKILL.md to understand available commands             │
 │  2. Calls script commands for data operations                   │
 │  3. Performs sensemaking (reasoning, note creation)             │
@@ -296,8 +296,8 @@ USER REQUEST
 
 **Data flow:**
 1. **Ingestion:** Script fetches raw content → stores as Artifact in TypeDB
-2. **Sensemaking:** Claude reads Artifact → creates Fragments and Notes in TypeDB (via script)
-3. **Query:** Script queries TypeDB → returns JSON to Claude/Dashboard
+2. **Sensemaking:** Agent reads Artifact → creates Fragments and Notes in TypeDB (via script)
+3. **Query:** Script queries TypeDB → returns JSON to Agent/Dashboard
 4. **Display:** Dashboard calls script → renders in React components
 
 ---
@@ -335,7 +335,7 @@ USER REQUEST
 
 - [ ] **Test the skill**
   - Manual CLI commands work
-  - Claude can invoke via skill
+  - The agent can invoke via skill
 
 - [ ] **(Optional) Create dashboard**
   - Client library in `lib/<domain>.ts`
@@ -414,5 +414,5 @@ npm run dev
 
 - [[Design Concepts]] - Curation pattern, 5-phase workflow
 - [[Getting Started]] - Installation and setup
-- `.claude/skills/domain-modeling/SKILL.md` - Design guidance for Claude
+- `.claude/skills/domain-modeling/SKILL.md` - Design guidance for the agent
 - `.claude/skills/_template/` - Skill template files

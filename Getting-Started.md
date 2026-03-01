@@ -51,7 +51,7 @@ This starts TypeDB on port 1729. The database schema initializes automatically o
 claude
 ```
 
-Claude reads the skill files from `.claude/skills/` and is ready to work.
+The agent reads the skill files from `.claude/skills/` and is ready to work.
 
 ## Development Workflow: A → B → C
 
@@ -73,7 +73,7 @@ Add and analyze a job posting:
 You: I found a job at Anthropic:
      https://boards.greenhouse.io/anthropic/jobs/123456
 
-Claude: I'll ingest and analyze this posting...
+Agent: I'll ingest and analyze this posting...
 
 [Fetches the job description]
 [Extracts company info, requirements, qualifications]
@@ -103,7 +103,7 @@ Investigate a rare disease from its MONDO ID:
 ```
 You: Investigate NGLY1 deficiency for me
 
-Claude: I'll search for the MONDO ID and build a knowledge graph...
+Agent: I'll search for the MONDO ID and build a knowledge graph...
 
 [Searches Monarch Initiative for "NGLY1 deficiency"]
 [Finds MONDO:0800044]
@@ -133,7 +133,7 @@ You: My skills are:
      - Kubernetes: some (deployed but not configured)
      - Rust: learning (started last month)
 
-Claude: [Creates skill profile with levels]
+Agent: [Creates skill profile with levels]
 
 Added 4 skills to your profile. I'll use these for fit analysis.
 ```

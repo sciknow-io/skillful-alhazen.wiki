@@ -1,6 +1,6 @@
 # Skills: Jobhunt
 
-The `/jobhunt` skill manages your job search as a knowledge graph. Claude acts as your career coach, building understanding of positions, companies, and your fit over time. It supports two operational modes: **interactive** (Claude Code session) and **automated** (OpenClaw cron forager running overnight).
+The `/jobhunt` skill manages your job search as a knowledge graph. The agent acts as your career coach, building understanding of positions, companies, and your fit over time. It supports two operational modes: **interactive** (Claude Code session) and **automated** (OpenClaw cron forager running overnight).
 
 ## Overview
 
@@ -8,7 +8,7 @@ The skill follows the five-stage curation workflow:
 
 1. **Foraging** — Discover job postings (manual URLs or automated forager)
 2. **Ingestion** — Fetch raw content, store as artifact with provenance
-3. **Sensemaking** — Claude reads artifact, extracts entities, creates notes
+3. **Sensemaking** — Agent reads artifact, extracts entities, creates notes
 4. **Analysis** — Query across notes to answer gap analysis questions
 5. **Reporting** — Dashboard views of pipeline and skills
 
@@ -16,7 +16,7 @@ The skill follows the five-stage curation workflow:
 
 ### Build Your Skill Profile
 
-Before analyzing jobs, tell Claude your skills:
+Before analyzing jobs, add your skills:
 
 ```
 You: My skills are:
@@ -25,7 +25,7 @@ You: My skills are:
      - Distributed Systems: some (built caching layer, some k8s)
      - Rust: learning (started last month)
 
-Claude: [Creates skill profile with levels]
+Agent: [Creates skill profile with levels]
 
 Added 4 skills to your profile. I'll use these for fit analysis.
 ```
@@ -47,7 +47,7 @@ uv run python .claude/skills/jobhunt/jobhunt.py add-skill \
 You: I found a job at Anthropic:
      https://boards.greenhouse.io/anthropic/jobs/123456
 
-Claude: I'll ingest and analyze this posting...
+Agent: I'll ingest and analyze this posting...
 
 [Fetches job description]
 [Extracts company info, requirements, qualifications]
@@ -146,7 +146,7 @@ See [[OpenClaw Configuration]] for full cron and notification setup.
 
 ## Sensemaking Workflow (7 Steps)
 
-When you say "analyze this job posting" or after promoting a forager candidate, Claude follows this workflow:
+When you say "analyze this job posting" or after promoting a forager candidate, the agent follows this workflow:
 
 ### Step 1: Get the Artifact
 
@@ -156,7 +156,7 @@ uv run python .claude/skills/jobhunt/jobhunt.py show-artifact --id "artifact-xyz
 
 ### Step 2: Read and Comprehend
 
-Claude reads the full job description, identifying:
+The agent reads the full job description, identifying:
 - Company name, job title, location, salary, remote policy
 - Requirements, responsibilities, qualifications
 - Team info, culture signals, growth opportunities
@@ -221,7 +221,7 @@ uv run python .claude/skills/jobhunt/jobhunt.py tag \
 
 ### Step 7: Report to User
 
-Claude summarizes: company overview, fit score breakdown, key gaps, suggested next steps.
+The agent summarizes: company overview, fit score breakdown, key gaps, suggested next steps.
 
 ## Application Tracking
 
@@ -254,7 +254,7 @@ uv run python .claude/skills/jobhunt/jobhunt.py add-note \
 ```
 You: What skill gaps do I have across my high-priority positions?
 
-Claude: [Queries positions, aggregates gaps]
+Agent: [Queries positions, aggregates gaps]
 
 Across 3 high-priority positions:
 

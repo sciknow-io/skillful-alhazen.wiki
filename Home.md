@@ -12,7 +12,7 @@
 
 Alhazen is an **agentic curation system** with Notebook memory. 
 
-The system uses a TypeDB knowledge graph, runs Python scripts, and builds structured understanding from unstructured sources — job postings, disease databases, scientific literature. You never write queries against the database or call APIs directly. Claude handles all of it.
+The system uses a TypeDB knowledge graph, runs Python scripts, and builds structured understanding from unstructured sources — job postings, disease databases, scientific literature. You never write queries against the database or call APIs directly. The agent handles all of it.
 
 ## Why 'Skillful'?
 
@@ -32,7 +32,7 @@ The system has three layers:
 
 ### A. Claude Code (Interactive / Development)
 
-Open a Claude Code session in the project directory. Claude reads the skill files, calls Python scripts, and stores results in TypeDB. Best for exploration, sensemaking, and building new skills.
+Open a Claude Code session in the project directory. The agent reads the skill files, calls Python scripts, and stores results in TypeDB. Best for exploration, sensemaking, and building new skills.
 
 ```bash
 cd skillful-alhazen
@@ -62,7 +62,7 @@ These two skills are presented as examples for demonstration purposes:
 
 ## Why TypeDB?
 
-TypeDB is not just a document store — it's the **ontological foundation** of Alhazen. The schema defines the concepts Claude reasons with:
+TypeDB is not just a document store — it's the **ontological foundation** of Alhazen. The schema defines the concepts the agent reasons with:
 
 ```
 identifiable-entity (abstract root)
@@ -71,12 +71,12 @@ identifiable-entity (abstract root)
 └── information-content-entity (abstract)
     ├── artifact              # Raw captured content (API responses, HTML, PDFs)
     ├── fragment              # Extracted pieces (requirements, phenotype associations)
-    └── note                  # Claude's analysis (fit scores, mechanism notes, syntheses)
+    └── note                  # Agent's analysis (fit scores, mechanism notes, syntheses)
 ```
 
 This hierarchy guides skill design: **a gene or a job posting is not information content**. Only artifacts, fragments, and notes carry content. Domain objects are what you reason *about*; ICEs are what you reason *with*.
 
-TypeDB's pattern-matching queries let Claude reason across skill boundaries.
+TypeDB's pattern-matching queries let the agent reason across skill boundaries.
 
 ## Quick Example: Overnight Forager for Job Announcements
 
@@ -94,7 +94,7 @@ With OpenClaw deployed on a Mac Mini:
 
 Later: Claude Code session
        → "Analyze the 3 promoted candidates"
-       → Claude reads JD artifacts, runs sensemaking workflow
+       → agent reads JD artifacts, runs sensemaking workflow
        → fit scores, skill gap notes, company research stored
 ```
 

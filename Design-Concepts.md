@@ -17,12 +17,12 @@ All skills follow a five-stage workflow:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                         CURATION WORKFLOW                                    │
+│                         CURATION WORKFLOW                                   │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
+│                                                                             │
 │  1. FORAGING          2. INGESTION         3. SENSEMAKING                   │
 │  ┌──────────┐        ┌──────────┐         ┌──────────────┐                  │
-│  │ Discover │───────▶│  Capture │────────▶│ Claude reads │                  │
+│  │ Discover │───────▶│  Capture │────────▶│ Agent reads  │                  │
 │  │ sources  │        │   raw    │         │ & extracts   │                  │
 │  └──────────┘        └──────────┘         └──────────────┘                  │
 │       │                   │                      │                          │
@@ -30,9 +30,9 @@ All skills follow a five-stage workflow:
 │  - URLs             - Artifacts            - Fragments                      │
 │  - APIs             - Provenance           - Notes                          │
 │  - Feeds            - Timestamps           - Relations                      │
-│                                                                              │
-│                              │                                               │
-│                              ▼                                               │
+│                                                                             │
+│                              │                                              │
+│                              ▼                                              │
 │               4. ANALYZE/SUMMARIZE        5. REPORT                         │
 │               ┌──────────────────┐       ┌──────────────┐                   │
 │               │ Reason over many │──────▶│  Dashboard   │                   │
@@ -43,7 +43,7 @@ All skills follow a five-stage workflow:
 │                   - Synthesis notes        - Pipeline views                 │
 │                   - Trend analysis         - Skills matrix                  │
 │                   - Recommendations        - Strategic reports              │
-│                                                                              │
+│                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -53,21 +53,21 @@ All skills follow a five-stage workflow:
 |-------|---------|---------|
 | **Foraging** | Discover sources of information | URLs, API endpoints, feeds |
 | **Ingestion** | Capture raw content with provenance | Artifacts with timestamps and sources |
-| **Sensemaking** | Claude reads and extracts meaning | Fragments, notes, relationships |
+| **Sensemaking** | Agent reads and extracts meaning | Fragments, notes, relationships |
 | **Analysis** | Reason over accumulated knowledge | Synthesis notes, gap analysis |
 | **Reporting** | Present actionable insights | Dashboards, answers, recommendations |
 
 ## Separation of Concerns
 
-A key architectural principle: **scripts handle I/O, Claude handles thinking**.
+A key architectural principle: **scripts handle I/O, Agent handles thinking**.
 
 ### Python Scripts Handle:
 - Fetching from APIs (pagination, rate limits, bulk operations)
 - Storing raw artifacts with provenance
 - TypeDB transactions
-- Returning structured data to Claude
+- Returning structured data to the agent
 
-### Claude Handles:
+### Agent Handles:
 - Reading and comprehending content
 - Extracting entities and relationships
 - Creating structured notes
@@ -76,7 +76,7 @@ A key architectural principle: **scripts handle I/O, Claude handles thinking**.
 
 This separation:
 - **Minimizes token usage** (scripts do the heavy lifting)
-- **Maximizes comprehension** (Claude focuses on understanding)
+- **Maximizes comprehension** (agent focuses on understanding)
 - **Enables scaling** (scripts handle pagination, bulk operations)
 
 ## Claude Code as the Interface
@@ -87,19 +87,19 @@ You interact through natural conversation. You never:
 - Manage database transactions
 - Navigate file structures
 
-Claude translates your intent into actions, choosing the right skill and executing the appropriate operations.
+The agent translates your intent into actions, choosing the right skill and executing the appropriate operations.
 
 ```
 You: "What are my skill gaps across high-priority positions?"
 
-Claude: [Internally]
+Agent: [Internally]
   1. Query positions with priority:high tag
   2. For each, fetch requirements
   3. Compare against your skill profile
   4. Aggregate gaps by frequency
   5. Link to relevant learning resources
 
-Claude: [Response]
+Agent: [Response]
   "Across 3 high-priority positions, the most common gaps are:
    1. Distributed Systems (required in 3/3)
    2. Kubernetes (required in 2/3)
@@ -112,7 +112,7 @@ TypeDB provides a logic-driven knowledge graph. Key properties:
 
 ### Schema as Conceptual Vocabulary
 
-The schema defines the concepts Claude thinks with. The type hierarchy separates **domain objects** from **information content**:
+The schema defines the concepts the agent thinks with. The type hierarchy separates **domain objects** from **information content**:
 
 ```
 identifiable-entity (abstract root)
@@ -121,7 +121,7 @@ identifiable-entity (abstract root)
 └── information-content-entity (abstract)
     ├── artifact              # Raw captured content (PDFs, HTML, API responses)
     ├── fragment              # Extracted pieces (sections, requirements, claims)
-    └── note                  # Claude's analysis (fit scores, summaries, syntheses)
+    └── note                  # Agent's analysis (fit scores, summaries, syntheses)
 ```
 
 Key design principle: a gene or a job posting is **not** an information content entity. Only artifacts, fragments, and notes carry content. This separation keeps the ontology clean — domain objects are what you reason *about*, ICEs are what you reason *with*.
@@ -170,11 +170,11 @@ We don't:
 - Require perfect structured input
 
 Instead:
-- Let Claude read and comprehend
-- Store what Claude extracts
+- Let the agent read and comprehend
+- Store what the agent extracts
 - Query and synthesize
 
-**The system improves as Claude improves**, without requiring code changes.
+**The system improves as the underlying model improves**, without requiring code changes.
 
 ## Skills Architecture
 
@@ -182,13 +182,13 @@ Skills are modular domain capabilities. Each skill has:
 
 ```
 .claude/skills/<skill-name>/
-├── SKILL.md     # Instructions for Claude
+├── SKILL.md     # Instructions for the agent
 └── *.py         # TypeDB transaction scripts
 ```
 
 ### SKILL.md
 
-Tells Claude:
+Tells the agent:
 - When to use this skill
 - What commands are available
 - How to interpret results
@@ -243,7 +243,7 @@ The core hierarchy tells you where to place new concepts:
 | `collection` | Is this a typed set of things with shared context? | investigation, search campaign, corpus |
 | `artifact` | Is this raw captured content with a source? | API response, job description HTML, PDF |
 | `fragment` | Is this an extracted piece of an artifact? | phenotype association, requirement, claim |
-| `note` | Is this Claude's interpretation or analysis? | fit score, mechanism note, synthesis |
+| `note` | Is this the agent's interpretation or analysis? | fit score, mechanism note, synthesis |
 
 The key rule: **domain objects are not information content**. A gene, a disease, a job posting — these are domain things. Only artifacts, fragments, and notes carry content. Conflating them creates ontological confusion.
 
@@ -285,7 +285,7 @@ The content branch has three concrete types:
 |----------|-------------|----------|
 | **Artifact** | Raw captured content with provenance | Job description HTML, paper PDF, API response |
 | **Fragment** | Extracted portion of an artifact | Requirement, section, claim, figure |
-| **Note** | Claude's analysis or annotation | Fit analysis, summary, synthesis, skill-gap note |
+| **Note** | Agent's analysis or annotation | Fit analysis, summary, synthesis, skill-gap note |
 
 Collections are **typed per domain namespace** rather than being generic containers. A disease family (e.g., "lysosomal storage diseases") is a *collection* of diseases, not itself a disease — this keeps `domain-thing` subtypes clean.
 

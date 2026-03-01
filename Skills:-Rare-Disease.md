@@ -1,6 +1,6 @@
 # Skills: Rare Disease
 
-The `/rare-disease` skill builds a comprehensive 360° knowledge graph for any rare disease starting from a MONDO ID. It pulls curated phenotypes, causal genes, similar diseases, clinical trials, and drug candidates from Monarch Initiative, ClinicalTrials.gov, and ChEMBL. Claude synthesizes the mechanism, diagnostic criteria, therapeutic landscape, and research gaps.
+The `/rare-disease` skill builds a comprehensive 360° knowledge graph for any rare disease starting from a MONDO ID. It pulls curated phenotypes, causal genes, similar diseases, clinical trials, and drug candidates from Monarch Initiative, ClinicalTrials.gov, and ChEMBL. The agent synthesizes the mechanism, diagnostic criteria, therapeutic landscape, and research gaps.
 
 ## Philosophy: Disease-Centric
 
@@ -70,7 +70,7 @@ uv run python .claude/skills/rare-disease/rare_disease.py ingest-drugs \
     --disease $DISEASE_ID
 ```
 
-### Phase 3: Sensemaking — Claude Reads Artifacts
+### Phase 3: Sensemaking — Agent Reads Artifacts
 
 ```bash
 # List artifacts needing analysis
@@ -82,9 +82,9 @@ uv run python .claude/skills/rare-disease/rare_disease.py show-artifact \
     --id <artifact-id>
 ```
 
-Ask Claude: *"Analyze this MONDO record and extract: synonyms, inheritance pattern, age of onset, prevalence, OMIM/ORPHA cross-references, and any mentioned causal genes."*
+Ask the agent: *"Analyze this MONDO record and extract: synonyms, inheritance pattern, age of onset, prevalence, OMIM/ORPHA cross-references, and any mentioned causal genes."*
 
-### Phase 4: Analysis — Claude Synthesizes Notes
+### Phase 4: Analysis — Agent Synthesizes Notes
 
 ```bash
 # Disease overview note
@@ -140,7 +140,7 @@ uv run python .claude/skills/rare-disease/rare_disease.py show-hierarchy \
 After `ingest-genes`:
 
 1. Load the MONDO record: `show-artifact --id <mondo-artifact-id>`
-2. Ask Claude: *"Based on this MONDO record and your knowledge of [gene], classify the mechanism of harm: total-loss, partial-loss, gain-of-function, dominant-negative, or toxification. What is the functional impact?"*
+2. Ask the agent: *"Based on this MONDO record and your knowledge of [gene], classify the mechanism of harm: total-loss, partial-loss, gain-of-function, dominant-negative, or toxification. What is the functional impact?"*
 3. Store: `add-note --type mechanism --mechanism-type total-loss --functional-impact absence`
 
 ### Therapeutic Landscape
@@ -148,7 +148,7 @@ After `ingest-genes`:
 After `ingest-drugs` + `ingest-clintrials`:
 
 1. `show-therapeutome --id $DISEASE_ID` — current drug + trial landscape
-2. Ask Claude: *"Analyze the drug targets and clinical trials for [disease]. What is the therapeutic rationale? Are there approved therapies? What are the most promising investigational approaches?"*
+2. Ask the agent: *"Analyze the drug targets and clinical trials for [disease]. What is the therapeutic rationale? Are there approved therapies? What are the most promising investigational approaches?"*
 3. Store: `add-note --type therapeutic-landscape`
 
 ### Differential Diagnosis
@@ -157,7 +157,7 @@ After `ingest-similar`:
 
 1. `show-similar --id $DISEASE_ID` — phenotypically similar diseases
 2. `show-phenome --id $DISEASE_ID --min-freq frequent` — core phenotype profile
-3. Ask Claude: *"Compare the phenotype of [disease] to these similar diseases. What distinguishing features separate them? What diagnostic tests would differentiate?"*
+3. Ask the agent: *"Compare the phenotype of [disease] to these similar diseases. What distinguishing features separate them? What diagnostic tests would differentiate?"*
 4. Store: `add-note --type differential`
 
 ## Command Reference

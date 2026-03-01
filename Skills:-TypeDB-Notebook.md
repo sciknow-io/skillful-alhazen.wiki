@@ -17,7 +17,7 @@ This skill handles the fundamental operations:
 You: Remember that the Smith et al. paper found lipid nanoparticles
      were 3x more effective than viral vectors for liver targeting
 
-Claude: [Creates note with provenance]
+Agent: [Creates note with provenance]
 
 Noted. I've stored this finding and linked it to the Smith et al. paper.
 The note includes:
@@ -32,7 +32,7 @@ The note includes:
 ```
 You: What do I know about lipid nanoparticles?
 
-Claude: [Queries notes, papers, fragments]
+Agent: [Queries notes, papers, fragments]
 
 From your knowledge graph:
 
@@ -54,13 +54,13 @@ From your knowledge graph:
 ```
 You: Create a collection called "PhD Literature Review"
 
-Claude: [Creates collection]
+Agent: [Creates collection]
 
 Created collection "PhD Literature Review".
 
 You: Add the paper with DOI 10.1038/s41586-023-00001-1 to it
 
-Claude: [Adds paper to collection]
+Agent: [Adds paper to collection]
 
 Added to "PhD Literature Review".
 ```
@@ -87,7 +87,7 @@ Named groups for organizing knowledge:
 ```
 You: What collections do I have?
 
-Claude: [Lists collections with counts]
+Agent: [Lists collections with counts]
 
 Your collections:
 - PhD Literature Review (23 papers, 12 notes)
@@ -145,7 +145,7 @@ You can always ask: "Where did this come from?"
 ```
 You: Where did the 3x effectiveness finding come from?
 
-Claude: [Traces provenance]
+Agent: [Traces provenance]
 
 This finding comes from:
 - Your note created on 2024-02-01
@@ -160,7 +160,7 @@ This finding comes from:
 ```
 You: Search my notes for "effectiveness"
 
-Claude: [Full-text search across notes]
+Agent: [Full-text search across notes]
 
 Found 3 notes mentioning "effectiveness":
 1. LNPs 3x more effective for liver... (Smith et al.)
@@ -173,7 +173,7 @@ Found 3 notes mentioning "effectiveness":
 ```
 You: List all papers I have notes about
 
-Claude: [Queries papers with linked notes]
+Agent: [Queries papers with linked notes]
 
 Papers with your notes:
 - Smith et al. 2023 - 4 notes
@@ -186,7 +186,7 @@ Papers with your notes:
 ```
 You: What did I add last week?
 
-Claude: [Queries by timestamp]
+Agent: [Queries by timestamp]
 
 Last week you added:
 - 3 papers to "CRISPR Delivery"
