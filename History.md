@@ -12,6 +12,16 @@ But it's his philosophy of critical reading that inspires this project:
 
 This approach remains radical: make yourself an *enemy* of what you read, attack it from every side, and suspect even yourself.
 
+## The Scholar the West Forgot
+
+Ibn al-Haytham is almost entirely unknown in the Western intellectual tradition — a striking omission given his stature. Ask a reasonably educated person to name the founders of the scientific method and you'll hear Bacon, Galileo, Descartes. Ibn al-Haytham, who was doing rigorous experimental work in optics, psychology, and epistemology five centuries earlier, barely registers.
+
+The reasons are partly historical and partly cultural. The *Book of Optics* reached Europe through a Latin translation (*De Aspectibus*) in the 13th century and genuinely influenced Roger Bacon and later Kepler. But the transmission was fragmented — the ideas arrived stripped of their author, absorbed into a Western story that didn't have a natural place for a 10th-century Arab polymath from Basra.
+
+The irony is that many things we attribute to the Scientific Revolution — controlled experimentation, systematic doubt, the separation of observation from received authority — Ibn al-Haytham was practicing in Cairo while Europe was still largely working from Aristotle at second hand. He didn't just theorize; he built apparatus, ran experiments, and revised his conclusions when the evidence demanded it. The camera obscura, the intromission theory of vision, quantitative analysis of refraction: all Ibn al-Haytham, all a half-millennium before Galileo.
+
+Naming this project *Alhazen* is a small attempt at a correction.
+
 ## The Nile Project Legend
 
 According to historical accounts, Ibn al-Haytham's critical method emerged from extraordinary circumstances.
