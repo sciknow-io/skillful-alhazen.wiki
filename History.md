@@ -20,7 +20,7 @@ The reasons are partly historical and partly cultural. The *Book of Optics* reac
 
 The irony is that many things we attribute to the Scientific Revolution — controlled experimentation, systematic doubt, the separation of observation from received authority — Ibn al-Haytham was practicing in Cairo while Europe was still largely working from Aristotle at second hand. He didn't just theorize; he built apparatus, ran experiments, and revised his conclusions when the evidence demanded it. The camera obscura, the intromission theory of vision, quantitative analysis of refraction: all Ibn al-Haytham, all a half-millennium before Galileo.
 
-Naming this project *Alhazen* is a small attempt at a correction.
+Naming this project *Alhazen* is a small attempt at a correction. We honor the memory of a truly great scientist.
 
 ## The Nile Project Legend
 

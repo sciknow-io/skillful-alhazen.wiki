@@ -79,7 +79,7 @@ This separation:
 - **Maximizes comprehension** (agent focuses on understanding)
 - **Enables scaling** (scripts handle pagination, bulk operations)
 
-## Claude Code as the Interface
+## The Agent as the Interface
 
 You interact through natural conversation. You never:
 - Write TypeQL queries
