@@ -10,7 +10,7 @@
 
 ## What is Alhazen?
 
-Alhazen is an **agentic curation system** with Notebook memory. 
+Alhazen is an **agentic curation system** with ontological memory. 
 
 The system uses a TypeDB knowledge graph, runs Python scripts, and builds structured understanding from unstructured sources — job postings, disease databases, scientific literature. You never write queries against the database or call APIs directly. The agent handles all of it.
 
