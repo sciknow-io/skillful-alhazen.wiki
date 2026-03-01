@@ -15,22 +15,18 @@ Skills move through three environments on their way to production:
 | Stage | Environment | What You Get |
 |-------|-------------|--------------|
 | **(A)** Local Development | Claude Code + local TypeDB | Fast iteration, full debugger, direct file editing |
-| **(B)** Hardened Local Testing | OpenClaw on Mac Mini | Real container networking, egress filtering, Telegram |
-| **(C)** Production VPS | Hardened Linux server | UFW, Fail2Ban, rootless Podman, Tailscale, weekly audits |
+| **(B)** Hardened Local Testing | OpenClaw on Dedicated Mac | Telegram + LiteLLM |
+| **(C)** Production VPS | Hardened Linux server | Full Security |
 
 ```bash
 # (A) Local development — see Getting Started for step-by-step
 make db-start && claude
 
-# (B) Mac Mini
-cd deploy
-./deploy.sh -t 10.0.110.100 --target-type macmini \
-  -p anthropic -m claude-sonnet-4-6 -k "$ANTHROPIC_API_KEY"
+# (B) Mac Mini — config in deploy/deploy.env
+make deploy-macmini
 
-# (C) Production VPS
-cd deploy
-./deploy.sh -t 5.78.187.158 --target-type vps \
-  -p anthropic -m claude-sonnet-4-6 -k "$ANTHROPIC_API_KEY"
+# (C) Production VPS — config in deploy/deploy.env
+make deploy-vps
 ```
 
 ---
@@ -53,6 +49,42 @@ cd deploy
 ---
 
 ## Quick Start
+
+### Recommended: deploy.env + make
+
+Copy the example config and fill in your values:
+
+```bash
+cp deploy/deploy.env.example deploy/deploy.env
+# Edit deploy/deploy.env — see variables below
+```
+
+Key variables in `deploy/deploy.env`:
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `DEPLOY_TARGET` | IP address or `localhost` | `10.0.110.100` |
+| `DEPLOY_TARGET_TYPE` | `macmini` or `vps` | `macmini` |
+| `DEPLOY_BRANCH` | Git branch to deploy | `main` |
+| `DEPLOY_PROVIDER` | LLM provider | `anthropic` |
+| `DEPLOY_MODEL` | Model name | `claude-sonnet-4-6` |
+| `DEPLOY_API_KEY` | Real API key | `sk-ant-...` |
+| `DEPLOY_TELEGRAM_TOKEN` | Telegram bot token (optional) | from @BotFather |
+| `DEPLOY_TELEGRAM_USER` | Your Telegram user ID (optional) | `7365829064` |
+| `DEPLOY_ASK_PASS` | Prompt for SSH/sudo password | `true` |
+
+> **`deploy.env` is gitignored — never commit it.** It contains real API keys.
+
+> **`DEPLOY_BRANCH`** controls which git branch is checked out on the target. Set to a feature branch to deploy unreleased skills or test changes before merging to main.
+
+Then deploy:
+
+```bash
+make deploy-macmini   # Mac Mini
+make deploy-vps       # Production VPS
+```
+
+### Advanced / One-Off: raw deploy.sh flags
 
 ```bash
 cd deploy
@@ -79,22 +111,23 @@ cd deploy
 
 ### deploy.sh Options
 
-| Flag | Description | Default |
-|------|-------------|---------|
-| `-t`, `--target` | Target IP (or `localhost`) | — (required) |
-| `--target-type` | `vps` or `macmini` | `vps` |
-| `-p`, `--provider` | LLM provider: `anthropic`, `openai`, `ollama`, `openai_compatible` | `anthropic` |
-| `-m`, `--model` | Model name | `claude-sonnet-4-6` |
-| `-k`, `--key` | API key | — |
-| `-u`, `--url` | Base URL (for Ollama/OpenAI-compatible) | — |
-| `--branch` | Git branch to deploy | `main` |
-| `--project-name` | Compose project name | `openclaw-docker` |
-| `--port-offset` | Offset host ports by N (for dual-stack) | `0` |
-| `--ssh-user` | SSH user on target | `root` |
-| `--ssh-key` | Path to SSH private key | — |
-| `--ask-pass` | Prompt for SSH/sudo passwords | `false` |
-| `--telegram-token` | Telegram bot token | — |
-| `--non-interactive` | Fail on missing args instead of prompting | `false` |
+| Flag | deploy.env Variable | Description | Default |
+|------|---------------------|-------------|---------|
+| `-t`, `--target` | `DEPLOY_TARGET` | Target IP (or `localhost`) | — (required) |
+| `--target-type` | `DEPLOY_TARGET_TYPE` | `vps` or `macmini` | `vps` |
+| `-p`, `--provider` | `DEPLOY_PROVIDER` | LLM provider: `anthropic`, `openai`, `ollama`, `openai_compatible` | `anthropic` |
+| `-m`, `--model` | `DEPLOY_MODEL` | Model name | `claude-sonnet-4-6` |
+| `-k`, `--key` | `DEPLOY_API_KEY` | API key | — |
+| `-u`, `--url` | — | Base URL (for Ollama/OpenAI-compatible) | — |
+| `--branch` | `DEPLOY_BRANCH` | Git branch to deploy | `main` |
+| `--project-name` | — | Compose project name | `openclaw-docker` |
+| `--port-offset` | — | Offset host ports by N (for dual-stack) | `0` |
+| `--ssh-user` | `DEPLOY_SSH_USER` | SSH user on target | `root` |
+| `--ssh-key` | `DEPLOY_SSH_KEY` | Path to SSH private key | — |
+| `--ask-pass` | `DEPLOY_ASK_PASS` | Prompt for SSH/sudo passwords | `false` |
+| `--telegram-token` | `DEPLOY_TELEGRAM_TOKEN` | Telegram bot token | — |
+| `--telegram-user` | `DEPLOY_TELEGRAM_USER` | Telegram user ID to authorize | — |
+| `--non-interactive` | — | Fail on missing args instead of prompting | `false` |
 
 ### Post-Deploy Output
 
@@ -239,12 +272,13 @@ deploy/
     └── alhazen-setup/
         ├── handlers/main.yml    # Restart fail2ban, restart sshd
         ├── tasks/
-        │   ├── main.yml             # Dispatcher → OS-specific + security + containers
+        │   ├── main.yml             # Dispatcher → OS-specific + security + deploy
         │   ├── linux-system.yml     # Debian/Ubuntu: packages, user, Podman, Tailscale
-        │   ├── macos-system.yml     # macOS: Docker Desktop, user (dscl), Tailscale
+        │   ├── macos-system.yml     # macOS: user (dscl), Tailscale
         │   ├── security-linux.yml   # UFW, Fail2Ban, SSH hardening
         │   ├── security-macos.yml   # pf firewall, SSH hardening
-        │   └── container-deploy.yml # Shared: templates, compose up, health checks
+        │   ├── container-deploy.yml # Linux VPS: templates, compose up, health checks
+        │   └── macos-native.yml     # macOS: launchd daemons, ~/.openclaw/ layout
         └── templates/               # Jinja2 templates (see table above)
 ```
 
@@ -258,9 +292,8 @@ The playbook has three plays:
 
 The task dispatcher (`tasks/main.yml`) branches on `ansible_facts['os_family']`:
 
-- `Debian` → `linux-system.yml` + `security-linux.yml`
-- `Darwin` → `macos-system.yml` + `security-macos.yml`
-- Then always: `container-deploy.yml`
+- `Debian` → `linux-system.yml` + `security-linux.yml` + `container-deploy.yml`
+- `Darwin` → `macos-system.yml` + `security-macos.yml` + `macos-native.yml`
 
 ---
 
@@ -269,15 +302,26 @@ The task dispatcher (`tasks/main.yml`) branches on `ansible_facts['os_family']`:
 ### Telegram Setup
 
 ```bash
-# Pass token at deploy time
+# Pass token at deploy time (via deploy.env or flag)
+make deploy-macmini   # with DEPLOY_TELEGRAM_TOKEN set in deploy.env
+# or:
 ./deploy.sh ... --telegram-token "$BOT_TOKEN"
 
 # Or configure after deploy
-ssh -i ssh-keys/<hostname>.pem openclaw@<target>
+ssh -i deploy/ssh-keys/<hostname>.pem openclaw@<target>
+
+# macOS native deployment:
+vi ~/.openclaw/openclaw.json
+# Set channels.telegram.botToken
+sudo launchctl kickstart -k system/com.openclaw.agent
+
+# VPS container deployment:
 vi ~/openclaw-docker/openclaw-data/openclaw.json
 # Set channels.telegram.botToken
 docker restart alhazen-agent
 ```
+
+> **macOS native** stores config in `~/.openclaw/openclaw.json`. **VPS containers** store it in `~/openclaw-docker/openclaw-data/openclaw.json`.
 
 ### Managing Channel Users
 
@@ -308,14 +352,12 @@ vim roles/alhazen-setup/templates/allowlist.txt.j2
 ### Updating Skills
 
 ```bash
-# Option 1: Full redeploy (re-clones repo, re-copies skills)
-./deploy.sh -t <ip> --target-type macmini -p anthropic -m claude-sonnet-4-6 -k "$KEY"
+# Option 1: Full redeploy (preferred)
+make deploy-macmini   # or: make deploy-vps
 
-# Option 2: Manual on-target update
-ssh openclaw@<ip>
-cd ~/skillful-alhazen && git pull
-cp -r .claude/skills/* ~/openclaw-docker/openclaw-data/skills/
-docker restart alhazen-agent
+# Option 2: Fast skill-only update (no full redeploy)
+# On the target host:
+bash /Users/openclaw/skillful-alhazen/deploy/update-skills.sh <branch> /Users/openclaw
 ```
 
 ### Switching Models
@@ -368,7 +410,7 @@ Valid Anthropic model IDs: `claude-sonnet-4-6`, `claude-opus-4-6`, `claude-haiku
 | TypeDB not ready | Takes 30-60s to start | Wait for healthcheck; check `docker logs alhazen-typedb` |
 | `openclaw` can't access Docker | Not in `staff` group (macOS) | `dscl . -append /Groups/staff GroupMembership openclaw` |
 | pf firewall not loading | launchd plist not loaded | `sudo launchctl load /Library/LaunchDaemons/com.openclaw.pf.plist` |
-| Skills not found by agent | Skills not copied to managed dir | Re-deploy or manually copy `.claude/skills/*` to `openclaw-data/skills/` |
+| Skills not found by agent | Skills not in managed dir | Re-deploy (`make deploy-macmini`/`deploy-vps`) or run `update-skills.sh` on target. macOS native: check `~/.openclaw/skills/`. VPS: check `openclaw-docker/openclaw-data/skills/` |
 | SSH password rejected | Password auth disabled by deploy | Use generated key: `ssh -i ssh-keys/<hostname>.pem openclaw@<ip>` |
 | Telegram `HTTP 400 no_db_connection` (macmini native) | LiteLLM needs DB bypass setting | Add `allow_requests_on_db_unavailable: true` to `general_settings` in litellm-config.yaml; restart LiteLLM |
 | Telegram `HTTP 500` (macmini native) | `prisma` module missing from LiteLLM install | `sudo -u openclaw uv tool install --force --with prisma 'litellm[proxy]'` |
@@ -380,10 +422,34 @@ Valid Anthropic model IDs: `claude-sonnet-4-6`, `claude-opus-4-6`, `claude-haiku
 
 ## Directory Layout on Target
 
-After deployment, the `openclaw` user's home looks like:
+### macOS Native (Mac Mini)
+
+After deployment with `make deploy-macmini`, the `openclaw` user's home looks like:
 
 ```
-/Users/openclaw/                     # (or /home/openclaw on VPS)
+/Users/openclaw/
+├── skillful-alhazen/          # Cloned repo (skills, schemas)
+├── .openclaw/                 # Agent config (macOS native)
+│   ├── openclaw.json          # Agent config (mode 0600)
+│   ├── mcp.json               # MCP server connections
+│   ├── tools.yaml             # Shell command allowlist
+│   ├── exec-approvals.json    # Command execution policy
+│   ├── gateway.crt / .key     # Self-signed SSL certificate
+│   └── skills/                # Skill directories (symlinked from repo)
+├── workspace/                 # Agent workspace (CLAUDE.md, identity files)
+├── litellm-config.yaml        # LiteLLM config (macOS native)
+├── secrets.env                # LITELLM_MASTER_KEY, OPENCLAW_GATEWAY_TOKEN (mode 0600)
+└── logs/                      # Service logs (openclaw, litellm, mcp)
+```
+
+> TypeDB and alhazen-hub run as Docker containers operated separately (via Docker Desktop). All other services (openclaw, litellm, alhazen-mcp) run as launchd daemons under the `openclaw` user.
+
+### VPS Container Stack (Linux)
+
+After deployment with `make deploy-vps`, the `openclaw` user's home looks like:
+
+```
+/home/openclaw/
 ├── skillful-alhazen/                # Cloned repo (for container builds + schemas)
 └── openclaw-docker/                 # Compose project directory
     ├── docker-compose.yml

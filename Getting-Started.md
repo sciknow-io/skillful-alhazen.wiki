@@ -1,11 +1,12 @@
 # Getting Started
 
-Alhazen has two modes of operation. Choose the one that fits your workflow:
+Alhazen has three modes of operation. Choose the one that fits your workflow:
 
 | Mode | Use When | Guide |
 |------|----------|-------|
 | **A. Claude Code (local)** | Development, exploration, one-off analysis | This page |
-| **B. OpenClaw (persistent)** | Overnight foraging, Telegram notifications, always-on | [[Deployment]] |
+| **B. OpenClaw MacMini** | Dedicated server (Mac) with openclaw dedicated user, Interaction via Telegram, LiteLLM | [[Deployment]] |
+| **C. OpenClaw VPS** | Fully remote (Linux), Telegram, Full security hardening | [[Deployment]] |
 
 This page covers **Mode A**: running Alhazen interactively with Claude Code on your local machine.
 
