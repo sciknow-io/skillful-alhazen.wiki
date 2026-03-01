@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" width="820" height="460"
+     font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <!-- Arrowhead: internal connections -->
+    <marker id="ah" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <!-- Arrowhead: external connections -->
+    <marker id="ah-ext" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- SVG background -->
+  <rect width="820" height="460" fill="#ffffff"/>
+
+  <!-- External zone (right of container) -->
+  <rect x="670" y="22" width="138" height="408" rx="8"
+        fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="739" y="42" text-anchor="middle" font-size="10" fill="#94a3b8" font-style="italic">external</text>
+
+  <!-- Main container box (background) -->
+  <rect x="14" y="22" width="646" height="408" rx="10"
+        fill="#f0f4fa" stroke="#4a7fc1" stroke-width="2"/>
+
+  <!-- Header band with rounded top corners -->
+  <path d="M 24 22 Q 14 22 14 32 L 14 58 L 660 58 L 660 32 Q 660 22 650 22 Z"
+        fill="#4a7fc1"/>
+  <text x="337" y="46" text-anchor="middle" font-size="13" font-weight="700"
+        fill="#ffffff" letter-spacing="0.5">Container Network</text>
+
+  <!-- ─── ROW 1: Telegram · OpenClaw · LiteLLM ──────────────────── -->
+
+  <!-- Telegram -->
+  <rect x="28" y="70" width="112" height="56" rx="7"
+        fill="#e1f5fe" stroke="#0288d1" stroke-width="1.5"/>
+  <text x="84" y="93"  text-anchor="middle" font-size="12" font-weight="600" fill="#01579b">Telegram</text>
+  <text x="84" y="110" text-anchor="middle" font-size="10" fill="#0288d1">channel</text>
+
+  <!-- OpenClaw Agent (central orchestrator — heavier border) -->
+  <rect x="194" y="70" width="136" height="56" rx="7"
+        fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="262" y="91"  text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">OpenClaw</text>
+  <text x="262" y="106" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">Agent</text>
+  <text x="262" y="120" text-anchor="middle" font-size="9"  fill="#93c5fd">:18789</text>
+
+  <!-- LiteLLM Proxy -->
+  <rect x="392" y="70" width="120" height="56" rx="7"
+        fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="452" y="91"  text-anchor="middle" font-size="12" font-weight="600" fill="#451a03">LiteLLM</text>
+  <text x="452" y="106" text-anchor="middle" font-size="10" fill="#92400e">Proxy</text>
+  <text x="452" y="120" text-anchor="middle" font-size="9"  fill="#d97706">:4000</text>
+
+  <!-- ─── ROW 2: TypeDB · MCP Server · Dashboard ────────────────── -->
+
+  <!-- TypeDB -->
+  <rect x="88" y="200" width="114" height="54" rx="7"
+        fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="145" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="#2e1065">TypeDB</text>
+  <text x="145" y="238" text-anchor="middle" font-size="9"  fill="#7c3aed">graph · :1729</text>
+
+  <!-- MCP Server -->
+  <rect x="198" y="200" width="128" height="54" rx="7"
+        fill="#e0f2fe" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="262" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="#0c4a6e">MCP Server</text>
+  <text x="262" y="238" text-anchor="middle" font-size="9"  fill="#0891b2">TypeDB + web · :3000</text>
+
+  <!-- Dashboard -->
+  <rect x="384" y="200" width="124" height="54" rx="7"
+        fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="446" y="222" text-anchor="middle" font-size="12" font-weight="600" fill="#14532d">Dashboard</text>
+  <text x="446" y="238" text-anchor="middle" font-size="9"  fill="#16a34a">Next.js · :3001</text>
+
+  <!-- ─── ROW 3: Squid Proxy ─────────────────────────────────────── -->
+
+  <rect x="198" y="310" width="128" height="54" rx="7"
+        fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="262" y="332" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Squid Proxy</text>
+  <text x="262" y="348" text-anchor="middle" font-size="9"  fill="#64748b">egress filter · :3128</text>
+
+  <!-- ─── EXTERNAL BOXES ─────────────────────────────────────────── -->
+
+  <!-- Anthropic API -->
+  <rect x="680" y="70" width="118" height="56" rx="7"
+        fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="739" y="93"  text-anchor="middle" font-size="12" font-weight="600" fill="#374151">Anthropic</text>
+  <text x="739" y="110" text-anchor="middle" font-size="10" fill="#9ca3af">API</text>
+
+  <!-- Allowlisted domains -->
+  <rect x="680" y="310" width="118" height="54" rx="7"
+        fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="739" y="330" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">Allowlisted</text>
+  <text x="739" y="347" text-anchor="middle" font-size="10" fill="#9ca3af">domains only</text>
+
+  <!-- ─── ARROWS ─────────────────────────────────────────────────── -->
+
+  <!-- Telegram → OpenClaw -->
+  <line x1="141" y1="98" x2="192" y2="98"
+        stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- OpenClaw → LiteLLM -->
+  <line x1="331" y1="98" x2="390" y2="98"
+        stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- LiteLLM → Anthropic API (dashed: crosses into external zone) -->
+  <line x1="513" y1="98" x2="678" y2="98"
+        stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ah-ext)"/>
+
+  <!-- OpenClaw → vertical drop to branch -->
+  <line x1="262" y1="127" x2="262" y2="165"
+        stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Horizontal branch bar -->
+  <line x1="145" y1="165" x2="446" y2="165"
+        stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Junction dots on the branch bar -->
+  <circle cx="145" cy="165" r="3.5" fill="#475569"/>
+  <circle cx="262" cy="165" r="3.5" fill="#475569"/>
+  <circle cx="446" cy="165" r="3.5" fill="#475569"/>
+
+  <!-- Branch → TypeDB -->
+  <line x1="145" y1="165" x2="145" y2="198"
+        stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Branch → MCP Server -->
+  <line x1="262" y1="165" x2="262" y2="198"
+        stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Branch → Dashboard -->
+  <line x1="446" y1="165" x2="446" y2="198"
+        stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- MCP Server → Squid Proxy -->
+  <line x1="262" y1="255" x2="262" y2="308"
+        stroke="#475569" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Squid → Allowlisted domains (dashed: crosses into external zone) -->
+  <line x1="327" y1="337" x2="678" y2="337"
+        stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ah-ext)"/>
+
+</svg>

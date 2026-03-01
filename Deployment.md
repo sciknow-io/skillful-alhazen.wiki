@@ -110,28 +110,7 @@ The script outputs:
 
 ### Container Stack
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Container Network                         │
-│                                                              │
-│  ┌──────────┐     ┌──────────┐     ┌──────────┐            │
-│  │ Telegram │────▶│ OpenClaw │────▶│ LiteLLM  │──▶ Anthropic API
-│  │          │     │  Agent   │     │  Proxy   │            │
-│  └──────────┘     └────┬─────┘     └──────────┘            │
-│                        │                                     │
-│              ┌─────────┼─────────┐                          │
-│              │         │         │                           │
-│         ┌────▼───┐ ┌───▼────┐ ┌─▼────────┐                │
-│         │ TypeDB │ │  MCP   │ │Dashboard │                 │
-│         │        │ │ Server │ │          │                  │
-│         └────────┘ └───┬────┘ └──────────┘                 │
-│                        │                                     │
-│                   ┌────▼────┐                                │
-│                   │  Squid  │──▶ Allowlisted domains only   │
-│                   │  Proxy  │                                │
-│                   └─────────┘                                │
-└─────────────────────────────────────────────────────────────┘
-```
+![Container stack diagram](images/container-stack.svg)
 
 ### Services
 
