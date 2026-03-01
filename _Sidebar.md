@@ -12,14 +12,15 @@
 
 ---
 
-**Skills**
-* [[Skills: Jobhunt]]
-* [[Skills: Rare Disease]]
+**Core Skills**
+* [[Skills: TypeDB Notebook]]
+* [[Skills: Domain Modeling]]
 
 ---
 
-**Experimental Skills**
-* [[Skills: TypeDB Notebook]]
+**Example Skills**
+* [[Skills: Jobhunt]]
+* [[Skills: Rare Disease]] (under development)
 
 ---
 
