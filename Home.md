@@ -8,13 +8,23 @@
 
 ## What is Alhazen?
 
-Alhazen is an **agentic curation system**: Claude Code talks to a TypeDB knowledge graph, runs Python scripts, and builds structured understanding from unstructured sources — job postings, disease databases, scientific literature. You never write TypeQL or call APIs directly. Claude handles all of it.
+Alhazen is an **agentic curation system** with Notebook memory. 
+
+The system uses a TypeDB knowledge graph, runs Python scripts, and builds structured understanding from unstructured sources — job postings, disease databases, scientific literature. You never write queries against the database or call APIs directly. Claude handles all of it.
+
+## Why 'Skillful'?
+
+Within modern production-level coding agents (Claude, Goose, OpenClaw, etc.) 'skills' are a lightweight way of providing capabilities to an agent by specifying how the agent should attempt certain tasks, maybe even providing some scripts that the agent could call. Here, we lean into this approach as a design choice. Alhazen is intended to mainly use skills to accomplish its goals. 
+
+We provide a repository of example skills to use: [alhazen-skill-examples](https://github.com/GullyBurns/alhazen-skill-examples)
+
+## System Organization
 
 The system has three layers:
 
-- **Claude Code** — the agentic interface. You talk to Claude; Claude does the work.
-- **TypeDB** — the knowledge graph backend, acting as the ontological memory. Schema-first design means concepts are defined before data is stored.
-- **Skills** — domain-specific modules combining a TypeDB schema namespace, Python scripts, and a SKILL.md instruction file.
+- **Agent** — the agentic interface (either Claude or OpenClaw). 
+- **TypeDB** — the knowledge graph backend, acting as the ontological memory. 
+- **Skills** — domain-specific modules combining a TypeDB schema namespace, Python scripts, a SKILL.md file to help decide which skills should be used for a given task, a USAGE.md instruction file to describe how to perform the task itself. Finally, a dashboard component that displays the relevant data being captured.
 
 ## Two Ways to Run Alhazen
 
@@ -30,7 +40,7 @@ claude           # open Claude Code
 
 ### B. OpenClaw (Persistent / Production)
 
-[OpenClaw](https://github.com/GullyBurns/openclaw) deploys Alhazen as a persistent service — cron-scheduled foraging, Telegram notifications, always-on knowledge accumulation. No laptop required.
+OpenClaw deploys Alhazen as a persistent service — cron-scheduled foraging, Telegram notifications, always-on knowledge accumulation. No laptop required.
 
 ```
 Telegram → OpenClaw → Claude Code → TypeDB
@@ -40,26 +50,14 @@ Telegram → OpenClaw → Claude Code → TypeDB
 
 See [[Deployment]] for the progression from local dev to OpenClaw on Mac Mini to OpenClaw on a VPS.
 
-## Production Skills
+## Demonstration Skills
 
-These two skills are production-ready for external data and persistent workflows:
+These two skills are presented as examples for demonstration purposes:
 
 | Skill | Description | OpenClaw Use |
 |-------|-------------|--------------|
 | [[Skills: Jobhunt]] | Track job applications — automated forager, fit analysis, skill gap identification | Nightly forager cron, Telegram triage notifications |
 | [[Skills: Rare Disease]] | Build 360° disease knowledge graphs from MONDO IDs — phenome, genome, therapeutome | Batch ingestion from disease lists |
-
-## Experimental Skills
-
-These skills are internal explorations and development tools:
-
-| Skill | Description |
-|-------|-------------|
-| [[Skills: EPMC Search]] | Search Europe PMC for scientific papers |
-| [[Skills: APM]] | Patient-centric rare disease investigation (Algorithm for Precision Medicine) |
-| [[Skills: TechRecon]] | Technology landscape reconnaissance |
-| [[Skills: TypeDB Notebook]] | Core knowledge operations (remember, recall, organize) |
-| [[Skills: Domain Modeling]] | Meta-skill for designing new domain skills |
 
 ## Why TypeDB?
 
@@ -77,9 +75,9 @@ identifiable-entity (abstract root)
 
 This hierarchy guides skill design: **a gene or a job posting is not information content**. Only artifacts, fragments, and notes carry content. Domain objects are what you reason *about*; ICEs are what you reason *with*.
 
-TypeDB's pattern-matching queries let Claude reason across skill boundaries — for example, linking a rare disease investigation (rare-disease skill) to a patient case (APM skill) via shared MONDO IDs.
+TypeDB's pattern-matching queries let Claude reason across skill boundaries.
 
-## Quick Example: Overnight Forager
+## Quick Example: Overnight Forager for Job Announcements
 
 With OpenClaw deployed on a Mac Mini:
 
