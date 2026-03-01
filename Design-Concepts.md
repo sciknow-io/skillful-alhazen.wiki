@@ -182,17 +182,20 @@ Skills are modular domain capabilities. Each skill has:
 
 ```
 .claude/skills/<skill-name>/
-├── SKILL.md     # Instructions for the agent
+├── SKILL.md     # Trigger conditions and brief command overview
+├── USAGE.md     # Full step-by-step instructions for the agent
 └── *.py         # TypeDB transaction scripts
 ```
 
-### SKILL.md
+### SKILL.md vs USAGE.md
 
-Tells the agent:
-- When to use this skill
-- What commands are available
-- How to interpret results
-- Domain-specific concepts
+Skills split their instructions across two files for a specific reason: **OpenClaw loads all SKILL.md files into the agent's system context at startup**.
+
+- **SKILL.md** — Loaded at startup. Kept short. Tells the agent *when* to use this skill (triggers) and gives a brief command overview. If SKILL.md were long, every skill's full instructions would bloat the context on every message.
+
+- **USAGE.md** — Loaded on demand, when the agent is actually executing the skill. Contains the full step-by-step workflow, detailed command reference, sensemaking instructions, and TypeQL examples. This is what the agent reads to know *how* to do the work.
+
+This split is what makes OpenClaw practical: dozens of skills can be registered without filling the context window with instructions that aren't relevant to the current task.
 
 ### Python Scripts
 
