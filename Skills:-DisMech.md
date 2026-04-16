@@ -6,6 +6,8 @@ Browse and query the DisMech disease mechanism knowledge graph — 750+ curated 
 
 The `dismech` skill provides access to the [DisMech knowledge base](https://github.com/monarch-initiative/dismech), a curated collection of disease mechanism entries. Each entry is authored by Claude using a structured YAML format with PubMed evidence citations and HPO/HGNC/MAXO ontology bindings, then validated by human curators via a PR-based workflow.
 
+Note that this is a preliminary collaboration with the Monarch team, partially to support the use of TypeDB as a knowledge representation framework. Exploring the use of Skillful Alhazen for this work should be considered an unencumbered exploration of the domain and does not intrude upon or impact the excellent, original work being done on DisMech within their system.  
+
 This skill lets the agent query DisMech for disease-specific information: what genes are involved, what phenotypes are associated, what pathophysiology mechanisms are described, and what therapeutic targets exist.
 
 ## Prerequisites
