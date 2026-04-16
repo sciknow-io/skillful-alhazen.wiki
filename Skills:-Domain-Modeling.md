@@ -1,3 +1,5 @@
+> **Archived.** This page has been superseded by [[Skills: Curation Skill Builder]], which covers the renamed skill and updated 6-phase framework. Content below is preserved for reference.
+
 # Skills: Domain Modeling
 
 Domain modeling is the process of designing a new skill from scratch — defining the TypeDB schema namespace, writing the skill files, and building the Python scripts that give an agent a coherent new domain to work in.

@@ -196,9 +196,12 @@ Last week you added:
 
 ## Integration with Other Skills
 
-The typedb-notebook skill underlies other skills:
+The typedb-notebook skill underlies all domain skills. Every skill that stores data in TypeDB uses the same `identifiable-entity` hierarchy and core relations:
 
-- [[Skills: Jobhunt]] uses it for companies, positions, and notes
-- [[Skills: Rare Disease]] uses it for diseases, genes, and phenotypes
+- [[Skills: Scientific Literature]] — papers, corpora, and literature notes
+- [[Skills: Jobhunt]] — positions, companies, skill gaps, and fit notes
+- [[Skills: Tech Recon]] — systems, investigations, and analyses
+- [[Skills: ALG Precision Therapeutics]] — diseases, mechanisms, genes, drugs
+- [[Skills: DisMech]] — disease mechanism KB (separate TypeDB database)
 
-Think of it as the operating system for your knowledge graph.
+Think of typedb-notebook as the operating system for your knowledge graph — it provides the core `remember`, `recall`, and `organize` operations that work uniformly across all domain types.

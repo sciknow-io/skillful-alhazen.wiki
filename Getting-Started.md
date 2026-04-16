@@ -1,167 +1,153 @@
 # Getting Started
 
-Alhazen has three modes of operation. Choose the one that fits your workflow:
+This page covers **Mode A**: running Skillful Alhazen interactively with Claude Code on your local machine.
 
-| Mode | Use When | Guide |
-|------|----------|-------|
-| **A. Claude Code (local)** | Development, exploration, one-off analysis | This page |
-| **B. OpenClaw MacMini** | Dedicated server (Mac) with openclaw dedicated user, Interaction via Telegram, LiteLLM | [[Deployment]] |
-| **C. OpenClaw VPS** | Fully remote (Linux), Telegram, Full security hardening | [[Deployment]] |
+| Mode | Best for | Guide |
+|------|---------|-------|
+| **A. Claude Code (local)** | Development, exploration, research sessions | This page |
+| **B. OpenClaw on Mac Mini** | Persistent local service with Telegram triage | [[Deployment]] |
+| **C. OpenClaw on VPS** | Always-on production deployment | [[Deployment]] |
 
-This page covers **Mode A**: running Alhazen interactively with Claude Code on your local machine.
+---
 
 ## Prerequisites
 
-Before you begin, ensure you have:
+Verify all prerequisites before attempting the build:
 
-1. **[Claude Code](https://claude.ai/code)** installed and configured
-2. **[Docker](https://www.docker.com/)** for running TypeDB
-3. **[uv](https://docs.astral.sh/uv/)** for Python dependency management
+```bash
+# uv (Python package manager) — must print a version string
+uv --version
+# If missing: curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Docker — must succeed without errors
+docker info
+# If failing: start Docker Desktop (macOS) or `sudo systemctl start docker` (Linux)
+
+# Docker Compose v2 — must print "Docker Compose version v2.x.x"
+docker compose version
+# NOTE: use `docker compose` (space), NOT the old `docker-compose` (hyphen)
+```
+
+**macOS:** Docker Desktop includes Docker Compose v2 — just start Docker Desktop.
+**Linux:** Install `docker-compose-plugin` (not the standalone `docker-compose` v1).
+
+---
 
 ## Installation
 
-### 1. Clone the Repository
+### 1. Clone and build
 
 ```bash
-git clone https://github.com/gullyburns/skillful-alhazen
+git clone https://github.com/GullyBurns/skillful-alhazen
 cd skillful-alhazen
+make build
 ```
 
-### 2. Install Python Dependencies
+`make build` runs four steps in sequence:
+1. **`build-env`** — installs Python dependencies via `uv sync --all-extras`
+2. **`build-skills`** — resolves `skills-registry.yaml` → `local_skills/` + wires `.claude/skills/` symlinks
+3. **`build-dashboard`** — wires skill dashboard components into Next.js
+4. **`build-db`** — starts TypeDB container and loads all schemas
+
+### 2. Verify the build
 
 ```bash
-# Install uv if you haven't already
-curl -LsSf https://astral.sh/uv/install.sh | sh
+# TypeDB container should show (healthy)
+docker ps --filter "name=alhazen-typedb" --format "table {{.Names}}\t{{.Status}}"
 
-# Install all dependencies
-uv sync --all-extras
+# TypeDB driver should import cleanly
+uv run python -c "import typedb.driver; print('TypeDB driver OK')"
+
+# Skills should be wired
+ls local_skills/
+
+# Overall status
+make status
 ```
 
-### 3. Start TypeDB
-
-```bash
-make db-start
-```
-
-This starts TypeDB on port 1729. The database schema initializes automatically on first use.
-
-### 4. Open Claude Code
+### 3. Open Claude Code
 
 ```bash
 claude
 ```
 
-The agent reads the skill files from `.claude/skills/` and is ready to work.
+That's it. Claude reads the skill files automatically. Talk to it in natural language.
 
-## Development Workflow: A → B → C
+---
 
-As your usage matures, you can progress to more persistent deployments:
+## First Session Examples
 
-| Stage | Setup | Best For |
-|-------|-------|----------|
-| **A. Local Claude Code** | This page | Skill development, ad hoc analysis |
-| **B. OpenClaw on Mac Mini** | [[Deployment]] | Persistent foraging, Telegram triage |
-| **C. OpenClaw on VPS** | [[Deployment]] (VPS section) | Always-on, cloud-hosted |
-
-## Your First Session
-
-### Example 1: Job Hunting
-
-Add and analyze a job posting:
+### Scientific literature research
 
 ```
-You: I found a job at Anthropic:
-     https://boards.greenhouse.io/anthropic/jobs/123456
-
-Agent: I'll ingest and analyze this posting...
-
-[Fetches the job description]
-[Extracts company info, requirements, qualifications]
-[Compares against your skill profile]
-[Creates fit analysis with gap identification]
-
-## Analysis: Research Engineer at Anthropic
-
-**Your Fit: 82%**
-
-| Requirement | Level | You | Match |
-|-------------|-------|-----|-------|
-| Python | Required | Strong | ✓ |
-| ML Systems | Required | Strong | ✓ |
-| Distributed Systems | Required | Some | △ |
-| Rust | Preferred | None | ✗ |
-
-Key Gap: Distributed systems is required; recommend DDIA + MIT 6.824.
-
-Want me to set a priority level for this position?
+You: Search PubMed for papers about CRISPR base editing published in 2023-2024
+You: How many results are there?
+You: Ingest the top 30 papers into my knowledge graph
+You: What are the main themes across these papers?
+You: Remember that NGG PAM sequences are the primary constraint on target site selection
 ```
 
-### Example 2: Rare Disease Investigation
-
-Investigate a rare disease from its MONDO ID:
+### Job hunting
 
 ```
-You: Investigate NGLY1 deficiency for me
-
-Agent: I'll search for the MONDO ID and build a knowledge graph...
-
-[Searches Monarch Initiative for "NGLY1 deficiency"]
-[Finds MONDO:0800044]
-[Initializes disease entity in TypeDB]
-[Ingests HPO phenotypes, causal genes, MONDO hierarchy]
-[Queries ClinicalTrials.gov for active trials]
-
-## NGLY1 Deficiency (MONDO:0800044)
-
-**Causal Gene:** NGLY1 (HGNC:17646) — total-loss mechanism
-**Phenotypes:** 167 HPO terms; core: alacrima, global dev delay, seizures
-**Hierarchy:** Congenital disorder of deglycosylation → rare disease
-**Clinical Trials:** 2 active trials
-
-What sensemaking would you like? I can analyze the mechanism,
-therapeutic landscape, or differential diagnosis.
+You: Ingest this job posting: https://example.com/senior-ml-engineer
+You: Analyze my fit for this position
+You: What skill gaps do I have for this role?
+You: Add a note that this company uses PyTorch, not TensorFlow
 ```
 
-### Example 3: Build Your Skill Profile (for Job Hunting)
-
-Before analyzing jobs, set up your skill profile for gap analysis:
+### Rare disease investigation
 
 ```
-You: My skills are:
-     - Python: strong (5 years production)
-     - Machine Learning: strong (built models at CZI)
-     - Kubernetes: some (deployed but not configured)
-     - Rust: learning (started last month)
-
-Agent: [Creates skill profile with levels]
-
-Added 4 skills to your profile. I'll use these for fit analysis.
+You: What are the pathophysiological mechanisms underlying Marfan syndrome?
+You: Search DisMech for diseases involving the RAS/MAPK pathway
+You: I want to investigate Fibrodysplasia Ossificans Progressiva — what MONDO ID does it have?
 ```
 
-## Dashboard
+---
 
-The project includes a Next.js dashboard for visualizing your job search:
+## Key Make Targets
 
-```bash
-make dashboard-dev   # starts on http://localhost:3000
-```
+| Target | What it does |
+|--------|-------------|
+| `make build` | Full build (run this after cloning or updating) |
+| `make db-start` | Start TypeDB container |
+| `make db-stop` | Stop TypeDB container |
+| `make db-init` | Reload all schemas into running TypeDB |
+| `make skills-update` | Re-clone external skills from upstream |
+| `make status` | Show TypeDB container status and skills count |
+| `make qdrant-start` | Start Qdrant (needed for semantic search) |
 
-Views:
-- **Pipeline Board** (`/jobhunt`) — Kanban view by application status
-- **Position Detail** (`/jobhunt/position/{id}`) — Requirements, notes, fit score
-- **Skills Matrix** — Gap analysis across positions
+---
 
-## Environment Variables
+## Troubleshooting
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `TYPEDB_HOST` | `localhost` | TypeDB server hostname |
-| `TYPEDB_PORT` | `1729` | TypeDB server port |
-| `TYPEDB_DATABASE` | `alhazen_notebook` | Database name |
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| `docker info` fails | Docker not running | Start Docker Desktop (macOS) or `sudo systemctl start docker` |
+| `make build-db` hangs > 60s | TypeDB slow to start | `docker logs alhazen-typedb`; increase Docker memory in Desktop settings |
+| Port 1729 in use | Another TypeDB instance | `docker ps -a \| grep 1729` then `docker stop <id>` |
+| External skills absent from `local_skills/` | Git clone failed | `make skills-update`; check network/git access |
+| Schema fails `[SYR1] type not found` | Missing `entity` keyword | See [[Skill Architecture]] — add `entity` keyword before type name in schema.tql |
+| TypeDB auth error | Wrong credentials | Default: username=`admin`, password=`password` |
+| Queries return empty after new skill | Schema not reloaded | Re-run `make db-init` after `make build-skills` |
+
+---
+
+## Optional: Semantic Search
+
+The `scientific-literature` skill can embed papers and perform semantic (similarity-based) search. This requires:
+
+1. Qdrant vector store: `make qdrant-start`
+2. Voyage AI API key: `export VOYAGE_API_KEY=<your-key>` (get one at [dash.voyageai.com](https://dash.voyageai.com/))
+
+Then use the `embed` and `search-semantic` commands from the scientific-literature skill.
+
+---
 
 ## Next Steps
 
-- **Jobhunt**: See [[Skills: Jobhunt]] for the automated forager, full sensemaking workflow, and OpenClaw cron setup
-- **Rare Disease**: See [[Skills: Rare Disease]] for the full 5-phase curation workflow
-- **Deploy persistently**: Follow [[Deployment]] to set up OpenClaw for overnight foraging
-- **Architecture**: Read [[Design Concepts]] to understand the curation philosophy and TypeDB role
+- [[Skill Architecture]] — how to build your own skill
+- [[Deployment]] — set up a persistent OpenClaw instance
+- [[Skills: Scientific Literature]] — literature search and corpus building
+- [[Skills: Jobhunt]] — job application tracking

@@ -1,3 +1,5 @@
+> **Archived.** Manual hardening steps on this page are superseded by the `deploy.sh` Ansible automation. See [[Deployment]] for the current deployment workflow.
+
 # OpenClaw Configuration
 
 Skillful-Alhazen is designed to run as a persistent agent via [OpenClaw](https://docs.openclaw.ai) — an agent platform that provides always-on connectivity to messaging platforms (Telegram, Discord, etc.), scheduled tasks, and background processing.

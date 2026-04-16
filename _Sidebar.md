@@ -5,29 +5,33 @@
 **Getting Started**
 * [[Getting Started]]
 * [[Deployment]]
-* [[OpenClaw Configuration]]
-* [[Design Concepts]]
-* [[Dashboard Organization]]
 * [[History]]
+
+---
+
+**Architecture**
+* [[Skill Architecture]]
+* [[Design Concepts]]
+* [[Schema Reference]]
+* [[Gap Architecture]]
 
 ---
 
 **Core Skills**
 * [[Skills: TypeDB Notebook]]
-* [[Skills: Domain Modeling]]
+* [[Skills: Web Search]]
+* [[Skills: Curation Skill Builder]]
+* [[Skills: Tech Recon]]
 
 ---
 
-**Example Skills**
+**Domain Skills**
+* [[Skills: Scientific Literature]]
+* [[Skills: ALG Precision Therapeutics]]
+* [[Skills: Literature Trends]]
+* [[Skills: They Said Whaaa]]
+* [[Skills: DisMech]]
 * [[Skills: Jobhunt]]
-* [[Skills: Rare Disease]] (under development)
-
----
-
-**Schema Reference**
-* [[Schema Reference]]
-* [[Schema: Core]]
-* [[Schema: Job Hunting]]
 
 ---
 

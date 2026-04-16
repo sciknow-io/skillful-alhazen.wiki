@@ -1,3 +1,5 @@
+> **Archived.** The rare disease functionality has been split into two skills: [[Skills: ALG Precision Therapeutics]] (mechanism investigation) and [[Skills: DisMech]] (disease mechanism knowledge graph). Content below is preserved for reference.
+
 # Skills: Rare Disease
 
 The `/rare-disease` skill builds a comprehensive 360° knowledge graph for any rare disease starting from a MONDO ID. It pulls curated phenotypes, causal genes, similar diseases, clinical trials, and drug candidates from Monarch Initiative, ClinicalTrials.gov, and ChEMBL. The agent synthesizes the mechanism, diagnostic criteria, therapeutic landscape, and research gaps.
