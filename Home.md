@@ -71,6 +71,7 @@ See [[Deployment]] for the full A → B → C progression.
 **Core skills**
 - [[Skills: TypeDB Notebook]]
 - [[Skills: Curation Skill Builder]]
+- [[Skills: Tech Recon]]
 
 **Domain skills**
 - [[Skills: Scientific Literature]]
@@ -79,7 +80,6 @@ See [[Deployment]] for the full A → B → C progression.
 - [[Skills: They Said Whaaa]]
 - [[Skills: DisMech]]
 - [[Skills: Jobhunt]]
-- [[Skills: Tech Recon]]
 
 **Reference**
 - [[Dashboard Organization]]
