@@ -31,6 +31,7 @@ Three layers work together:
 | `typedb-notebook` | Remember, recall, and organize knowledge — the base layer of the knowledge graph |
 | `web-search` | Web search via SearXNG (self-hosted metasearch, no API key needed) |
 | `curation-skill-builder` | Design and build new TypeDB-backed curation skills; 6-phase system design framework |
+| `tech-recon` | Systematic technology investigation against user-defined success criteria | ✓ |
 
 **External skills** are cloned from [`sciknow-io/alhazen-skill-examples`](https://github.com/sciknow-io/alhazen-skill-examples) and other repositories on `make build-skills`:
 
@@ -41,7 +42,6 @@ Three layers work together:
 | `literature-trends` | Trace how explanatory hypotheses evolve across a tagged literature corpus | — |
 | `they-said-whaaa` | Track consistency of public figures — transcripts, articles, claim detection, contradictions | ✓ |
 | `jobhunt` | Job application tracking — ingest postings, fit analysis, skill gap identification | ✓ |
-| `tech-recon` | Systematic technology investigation against user-defined success criteria | ✓ |
 | `dismech` | Browse the DisMech knowledge graph (750+ curated disease mechanism entries) | — |
 
 ## Three Ways to Run
